@@ -1,6 +1,6 @@
 {
   "name": "gestion-academico-sena",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Sistema de Gestión Académica SENA con arquitectura en capas, servidor local JSON (json-server), 6 módulos CRUD, validaciones estrictas y Centro JSON.",
   "private": true,
   "scripts": {
