@@ -39,13 +39,17 @@ El aplicativo separa claramente las responsabilidades en cuatro niveles de comun
 
 ## 3. Validaciones Aplicadas (Estándar Gestión Académica por Capas)
 
-- **Validación instantánea inline:** Feedback en vivo (`input`, `change`, `paste`) con `aria-invalid` y mensajes específicos en español debajo de cada campo.
+- **Validación instantánea inline (cero casillas vacías):** Todos los campos de los 6 módulos son obligatorios con feedback en vivo (`input`, `change`, `blur`, `paste`), `aria-invalid` y mensajes específicos en español debajo de cada campo.
+- **Diseño responsivo multidispositivo:** Optimizado para móviles pequeños (`<=480px`), móviles/tablets (`<=860px` y `<=1120px`), escritorio, televisores Full HD (`>=1800px`) y televisores 4K (`>=2560px`), con tipografía ampliada en móvil y botones alineados con áreas táctiles cómodas (`>=46px`).
 - **Sincronización previa obligatoria:** Antes de guardar, eliminar o importar lotes, el aplicativo sincroniza el estado vigente desde `http://localhost:3000` para evitar duplicados con datos obsoletos.
 - **Reglas estrictas de formato y unicidad:**
-  - Documentos (`aprendices`, `instructores`): solo dígitos (`3`–`11`), preservando ceros iniciales, rechazando secuencias idénticas (`11111111`) y duplicados.
-  - Teléfonos: opcionales, solo dígitos (`7`–`15`), sin dígitos todos iguales.
-  - Fechas: formato ISO real (`AAAA-MM-DD`), bloqueo de fechas futuras, edad mínima de 12 años para aprendices y coherencia `calificacion.fecha >= matricula.fechaMatricula`.
-  - Códigos de programas y nombres de cursos: únicos sin distinguir mayúsculas/minúsculas.
+  - Documentos (`aprendices`, `instructores`): obligatorios, solo dígitos (`3`–`11`), preservando ceros iniciales, rechazando secuencias idénticas (`11111111`) y duplicados.
+  - Teléfonos (`aprendices`): obligatorios, solo dígitos (`7`–`15`), sin dígitos todos iguales.
+  - Ciudades (`aprendices`): obligatorias, `2`–`80` letras válidas sin números.
+  - Descripciones (`cursos`) y observaciones (`calificaciones`): obligatorias, `3`–`300` caracteres con texto descriptivo válido (mínimo 2 letras).
+  - Instructor asignado (`cursos`): obligatorio, debe existir y estar activo.
+  - Fechas: obligatorias, formato ISO real (`AAAA-MM-DD`), bloqueo de fechas futuras, edad mínima de 12 años para aprendices y coherencia `calificacion.fecha >= matricula.fechaMatricula`.
+  - Códigos de programas y nombres de cursos: obligatorios y únicos sin distinguir mayúsculas/minúsculas.
 - **Integridad referencial al eliminar (`DELETE`):** Impide eliminar aprendices o cursos con matrículas asociadas, instructores asignados a cursos o matrículas con calificaciones registradas.
 - **Prueba controlada `404 Not Found`:** Botón **Probar 404** en la barra superior que consulta `/aprendices/id-inexistente-404`, captura el `404 Not Found` sin bloquear la app y muestra el diagnóstico en el Centro JSON.
 

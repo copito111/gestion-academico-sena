@@ -23,7 +23,7 @@ const IMPORT_ORDER = [
 const COLLECTION_SCHEMAS = {
   programas: {
     allowedFields: ['id', 'nombre', 'codigo', 'nivel', 'duracion', 'estado'],
-    requiredFields: ['nombre', 'codigo', 'nivel', 'duracion'],
+    requiredFields: ['nombre', 'codigo', 'nivel', 'duracion', 'estado'],
     stringFields: ['nombre', 'codigo', 'nivel'],
     integerFields: ['duracion'],
     booleanFields: ['estado'],
@@ -31,20 +31,20 @@ const COLLECTION_SCHEMAS = {
   },
   aprendices: {
     allowedFields: ['id', 'documento', 'nombres', 'apellidos', 'correo', 'telefono', 'fechaNacimiento', 'ciudad', 'estado'],
-    requiredFields: ['documento', 'nombres', 'apellidos', 'correo'],
+    requiredFields: ['documento', 'nombres', 'apellidos', 'correo', 'telefono', 'fechaNacimiento', 'ciudad', 'estado'],
     stringFields: ['documento', 'nombres', 'apellidos', 'correo', 'telefono', 'fechaNacimiento', 'ciudad', 'estado'],
     dateFields: ['fechaNacimiento'],
     enumFields: { estado: ['Activo', 'Inactivo'] }
   },
   instructores: {
     allowedFields: ['id', 'documento', 'nombres', 'apellidos', 'correo', 'especialidad', 'estado'],
-    requiredFields: ['documento', 'nombres', 'apellidos', 'correo', 'especialidad'],
+    requiredFields: ['documento', 'nombres', 'apellidos', 'correo', 'especialidad', 'estado'],
     stringFields: ['documento', 'nombres', 'apellidos', 'correo', 'especialidad'],
     booleanFields: ['estado']
   },
   cursos: {
     allowedFields: ['id', 'nombre', 'descripcion', 'horas', 'instructorId', 'estado'],
-    requiredFields: ['nombre', 'horas'],
+    requiredFields: ['nombre', 'descripcion', 'horas', 'instructorId', 'estado'],
     stringFields: ['nombre', 'descripcion', 'estado'],
     integerFields: ['horas'],
     idRefFields: ['instructorId'],
@@ -52,7 +52,7 @@ const COLLECTION_SCHEMAS = {
   },
   matriculas: {
     allowedFields: ['id', 'aprendizId', 'cursoId', 'fechaMatricula', 'estado'],
-    requiredFields: ['aprendizId', 'cursoId', 'fechaMatricula'],
+    requiredFields: ['aprendizId', 'cursoId', 'fechaMatricula', 'estado'],
     stringFields: ['fechaMatricula', 'estado'],
     dateFields: ['fechaMatricula'],
     idRefFields: ['aprendizId', 'cursoId'],
@@ -60,7 +60,7 @@ const COLLECTION_SCHEMAS = {
   },
   calificaciones: {
     allowedFields: ['id', 'matriculaId', 'nota', 'observacion', 'fecha'],
-    requiredFields: ['matriculaId', 'nota', 'fecha'],
+    requiredFields: ['matriculaId', 'nota', 'observacion', 'fecha'],
     stringFields: ['observacion', 'fecha'],
     numberFields: ['nota'],
     dateFields: ['fecha'],
@@ -205,7 +205,7 @@ function validateEmailValue(rawValue) {
 
 function validatePhoneValue(rawValue) {
   const value = String(rawValue ?? '').trim();
-  if (!value) return null;
+  if (!value) return 'El teléfono es obligatorio.';
   if (/\D/.test(value)) {
     return 'El teléfono solo admite dígitos numéricos (sin letras, espacios ni símbolos).';
   }
@@ -220,7 +220,7 @@ function validatePhoneValue(rawValue) {
 
 function validateCityValue(rawValue) {
   const value = String(rawValue ?? '').trim();
-  if (!value) return null;
+  if (!value) return 'La ciudad es obligatoria.';
   if (value.length < VALIDATION_RULES.ciudad.min || value.length > VALIDATION_RULES.ciudad.max) {
     return `La ciudad debe tener entre ${VALIDATION_RULES.ciudad.min} y ${VALIDATION_RULES.ciudad.max} caracteres.`;
   }
@@ -235,7 +235,7 @@ function validateCityValue(rawValue) {
 
 function validateBirthDateValue(rawValue, referenceIso = getTodayIsoLocal()) {
   const value = String(rawValue ?? '').trim();
-  if (!value) return null;
+  if (!value) return 'La fecha de nacimiento es obligatoria.';
   if (!isValidIsoDate(value)) {
     return 'Fecha de nacimiento inválida (formato AAAA-MM-DD).';
   }
@@ -266,14 +266,17 @@ function validateAcademicText(rawValue, label, rule) {
   return null;
 }
 
-function validateOptionalDescription(rawValue, label) {
+function validateRequiredDescription(rawValue, label) {
   const value = String(rawValue ?? '').trim();
-  if (!value) return null;
+  if (!value) return `El campo ${label} es obligatorio.`;
   if (value.length < 3 || value.length > VALIDATION_RULES.descripcionMax) {
-    return `${label} debe tener entre 3 y ${VALIDATION_RULES.descripcionMax} caracteres si se especifica.`;
+    return `${label} debe tener entre 3 y ${VALIDATION_RULES.descripcionMax} caracteres.`;
   }
-  if (!hasAlphanumeric(value)) {
-    return `${label} no puede estar compuesta únicamente por símbolos.`;
+  if (countLetters(value) < 2 || !hasAlphanumeric(value)) {
+    return `${label} debe incluir texto descriptivo válido (al menos 2 letras, no solo números o símbolos).`;
+  }
+  if (hasExcessiveRepeats(value.replace(/\s+/g, ''), 5)) {
+    return `${label} contiene caracteres repetidos en exceso.`;
   }
   return null;
 }
@@ -302,14 +305,14 @@ const FIELD_VALIDATORS = {
     ),
     duracion: (v) => {
       if (typeof v !== 'number' || !Number.isInteger(v) || Number.isNaN(v)) {
-        return 'La duración debe ser un número entero de meses.';
+        return 'La duración es obligatoria y debe ser un número entero de meses.';
       }
       if (v < VALIDATION_RULES.duracionMeses.min || v > VALIDATION_RULES.duracionMeses.max) {
         return `La duración debe estar entre ${VALIDATION_RULES.duracionMeses.min} y ${VALIDATION_RULES.duracionMeses.max} meses.`;
       }
       return null;
     },
-    estado: (v) => (typeof v === 'boolean' ? null : 'El estado del programa debe ser Activo o Inactivo.')
+    estado: (v) => (typeof v === 'boolean' ? null : 'El estado del programa es obligatorio (Activo o Inactivo).')
   },
   aprendices: {
     documento: (v, { currentId, targetState }) => validateDocumentValue(v, targetState.aprendices, currentId, 'aprendiz'),
@@ -319,7 +322,7 @@ const FIELD_VALIDATORS = {
     telefono: (v) => validatePhoneValue(v),
     ciudad: (v) => validateCityValue(v),
     fechaNacimiento: (v) => validateBirthDateValue(v),
-    estado: (v) => (['Activo', 'Inactivo'].includes(v) ? null : 'El estado del aprendiz debe ser "Activo" o "Inactivo".')
+    estado: (v) => (['Activo', 'Inactivo'].includes(v) ? null : 'El estado del aprendiz es obligatorio ("Activo" o "Inactivo").')
   },
   instructores: {
     documento: (v, { currentId, targetState }) => validateDocumentValue(v, targetState.instructores, currentId, 'instructor'),
@@ -327,7 +330,7 @@ const FIELD_VALIDATORS = {
     apellidos: (v) => validatePersonName(v, 'Apellidos'),
     correo: (v) => validateEmailValue(v),
     especialidad: (v) => validateAcademicText(v, 'Especialidad', VALIDATION_RULES.especialidad),
-    estado: (v) => (v === undefined || typeof v === 'boolean' ? null : 'El estado del instructor debe ser booleano.')
+    estado: (v) => (typeof v === 'boolean' ? null : 'El estado del instructor es obligatorio (Activo o Inactivo).')
   },
   cursos: {
     nombre: (v, { currentId, targetState }) => {
@@ -338,10 +341,10 @@ const FIELD_VALIDATORS = {
       );
       return duplicate ? `Ya existe un curso registrado con el nombre "${String(v).trim()}".` : null;
     },
-    descripcion: (v) => validateOptionalDescription(v, 'Descripción'),
+    descripcion: (v) => validateRequiredDescription(v, 'Descripción'),
     horas: (v) => {
       if (typeof v !== 'number' || !Number.isInteger(v) || Number.isNaN(v)) {
-        return 'La intensidad horaria debe ser un número entero.';
+        return 'La intensidad horaria es obligatoria y debe ser un número entero.';
       }
       if (v < VALIDATION_RULES.horasCurso.min || v > VALIDATION_RULES.horasCurso.max) {
         return `Las horas deben estar entre ${VALIDATION_RULES.horasCurso.min} y ${VALIDATION_RULES.horasCurso.max}.`;
@@ -349,13 +352,15 @@ const FIELD_VALIDATORS = {
       return null;
     },
     instructorId: (v, { targetState }) => {
-      if (v === null || v === undefined || String(v).trim() === '') return null;
+      if (v === null || v === undefined || String(v).trim() === '') {
+        return 'Debes seleccionar un instructor asignado.';
+      }
       const instructor = (targetState.instructores || []).find(i => String(i.id) === String(v));
       if (!instructor) return `Integridad referencial: el instructor #${v} no existe.`;
       if (instructor.estado === false) return `El instructor ${instructor.nombres} ${instructor.apellidos} está inactivo.`;
       return null;
     },
-    estado: (v) => (['Disponible', 'En Curso', 'Cerrado'].includes(v) ? null : 'Estado de curso inválido.')
+    estado: (v) => (['Disponible', 'En Curso', 'Cerrado'].includes(v) ? null : 'El estado del curso es obligatorio.')
   },
   matriculas: {
     aprendizId: (v, { targetState }) => {
@@ -420,7 +425,7 @@ const FIELD_VALIDATORS = {
     },
     nota: (v) => {
       if (typeof v !== 'number' || Number.isNaN(v) || !Number.isFinite(v)) {
-        return 'La nota debe ser un número válido entre 0.0 y 5.0.';
+        return 'La nota es obligatoria y debe ser un número válido entre 0.0 y 5.0.';
       }
       if (v < VALIDATION_RULES.nota.min || v > VALIDATION_RULES.nota.max) {
         return `La nota debe estar entre ${VALIDATION_RULES.nota.min.toFixed(1)} y ${VALIDATION_RULES.nota.max.toFixed(1)}.`;
@@ -443,7 +448,7 @@ const FIELD_VALIDATORS = {
       }
       return null;
     },
-    observacion: (v) => validateOptionalDescription(v, 'Observación')
+    observacion: (v) => validateRequiredDescription(v, 'Observación')
   }
 };
 
@@ -544,18 +549,18 @@ function validateCollectionRecord(collection, data, currentId = '', targetState 
   const schemaError = validateSchemaAndTypes(collection, data);
   const validators = FIELD_VALIDATORS[collection] || {};
   const errorsByField = {};
-  let firstError = schemaError;
+  let firstFieldError = null;
 
   for (const field of Object.keys(validators)) {
     const err = validators[field](data[field], { data, currentId, targetState });
     if (err) {
       errorsByField[field] = err;
-      if (!firstError) firstError = err;
+      if (!firstFieldError) firstFieldError = err;
     }
   }
 
   return {
-    error: firstError,
+    error: firstFieldError || schemaError,
     errorsByField
   };
 }
