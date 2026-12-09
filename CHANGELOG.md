@@ -14,6 +14,18 @@ Sin cambios pendientes por publicar.
 
 ---
 
+## [1.4.0] - 2026-12-09
+
+Versión publicada en `main` (release [`v1.4.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.4.0)).
+
+### Corregido y Ampliado (`fix` / `feat` / `test`)
+- `fix(server):` incorporación de [`server/server.mjs`](server/server.mjs) con escritura atómica serializada (`.tmp` + `renameSync`) sobre `json-server` sin condiciones de carrera en Windows y cabeceras `Cache-Control: no-store` en todas las respuestas REST para garantizar persistencia al recargar en móvil y escritorio (`145b572`, `PR #29`).
+- `fix(api):` blindaje anti-caché (`cache: 'no-store'`) en [`front-end/services/api.js`](front-end/services/api.js), resincronización automática al volver desde `bfcache`/pestaña (`pageshow` / `visibilitychange`) y bloqueo de doble envío al guardar en [`front-end/app.js`](front-end/app.js).
+- `feat(db):` ampliación de [`server/db.json`](server/db.json) con **39 registros completos y válidos** en los 6 módulos (`6` programas, `8` aprendices, `5` instructores, `6` cursos, `8` matrículas y `6` calificaciones).
+- `test(api):` verificación automatizada de cabecera `no-store` y persistencia real en disco tras reinicio completo del servidor (`10/10` pruebas aprobadas en entorno aislado).
+
+---
+
 ## [1.3.0] - 2026-12-09
 
 Versión publicada en `main` (release [`v1.3.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.3.0)).
@@ -99,3 +111,8 @@ Esta tabla registra cada promoción o intercambio de cambios entre las ramas ofi
 | 2026-12-09 | `docs/release-1.3.0` | `develop` | `PR #26` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.3.0` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `develop` | `qa` | `PR #27` | `release(qa):` sincronización de versión `1.3.0` hacia `qa` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `qa` | `main` | `PR #28` / `v1.3.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.3.0`** | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `fix/persistencia-cache-datos-sena` | `develop` | `PR #29` | `fix(server):` persistencia atómica anti-caché (`server.mjs`), `no-store` en cliente y 39 registros en los 6 módulos | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #30` | `release(qa):` promoción de persistencia atómica y datos completos + validación aislada (`git worktree`, `npm ci`, `10/10` tests) | `copito111` | Ninguno | Verificado (Entorno aislado OK) |
+| 2026-12-09 | `docs/release-1.4.0` | `develop` | `PR #31` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.4.0` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #32` | `release(qa):` sincronización de versión `1.4.0` hacia `qa` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `qa` | `main` | `PR #33` / `v1.4.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.4.0`** | `copito111` | Ninguno | Verificado |
