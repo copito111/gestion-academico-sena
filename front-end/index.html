@@ -7,12 +7,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2339A900'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='26'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Barra superior -->
-  <header class="topbar">
+  <!-- Barra superior compacta con auto-ocultamiento al bajar scroll -->
+  <header class="topbar" id="mainTopbar">
     <div class="brand">
       <button id="btnToggleSidebar" class="btn-menu-toggle" aria-label="Abrir menú lateral" title="Abrir menú">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
@@ -24,25 +24,19 @@
       <div class="logo-mark" aria-hidden="true">
         <span>S</span>
       </div>
-      <div>
-        <h1 class="brand-title">Gestión Académica SENA</h1>
-        <p class="brand-subtitle" id="brandSubtitle">Plataforma integral de formación y seguimiento académico</p>
-      </div>
+      <span class="brand-title">Gestión Académica SENA</span>
     </div>
 
     <div class="topbar-actions">
-      <div id="serverStatus" class="status-badge checking">
+      <div id="serverStatus" class="status-badge checking" aria-live="polite">
         <span class="status-dot"></span>
         <span class="status-text">Conectando...</span>
       </div>
-      <button id="btnTest404" class="btn btn-warning btn-sm" onclick="runNotFoundTest()" title="Ejecutar prueba controlada de respuesta 404">
-        Probar 404
-      </button>
-      <button id="btnRefreshAll" class="btn btn-secondary btn-sm" title="Actualizar datos en tiempo real">
+      <button id="btnRefreshAll" class="btn btn-secondary btn-sm" title="Actualizar información académica">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
         </svg>
-        <span>Actualizar</span>
+        <span class="btn-refresh-label">Actualizar</span>
       </button>
     </div>
   </header>
@@ -51,17 +45,12 @@
     <!-- Navegación lateral institucional SENA -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="sidebar-emblem">{ }</div>
+        <div class="sidebar-emblem" aria-hidden="true">S</div>
         <div class="sidebar-brand-copy">
           <div class="sidebar-brand-name">Portal SENA</div>
-          <div class="sidebar-brand-sub">Control académico</div>
+          <div class="sidebar-brand-sub" id="sidebarStatusText">Control académico</div>
         </div>
         <button id="btnCloseSidebar" class="btn-close-sidebar" aria-label="Cerrar menú">&times;</button>
-      </div>
-
-      <div class="sidebar-status-pill">
-        <span class="status-dot"></span>
-        <span id="sidebarStatusText">Conectando...</span>
       </div>
 
       <nav class="nav-menu" aria-label="Módulos del sistema">
@@ -145,17 +134,13 @@
       </nav>
 
       <div class="sidebar-footer">
-        <div class="sidebar-file-info">
-          <span class="file-label">Persistencia:</span>
-          <code class="file-name">server/db.json</code>
-        </div>
         <button class="btn-sidebar-download" onclick="downloadCurrentJson()">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          Descargar db.json
+          Descargar respaldo JSON
         </button>
       </div>
     </aside>
@@ -163,81 +148,49 @@
 
     <!-- Contenido principal -->
     <main class="content-container">
-      <!-- TAB 0: RESUMEN -->
+      <!-- TAB 0: PANEL PRINCIPAL -->
       <section id="tab-dashboard" class="tab-pane active">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Panel de control académico</h2>
-            <p class="section-desc">Consulta indicadores, administra registros y supervisa el proceso formativo en tiempo real.</p>
+            <h2 class="section-title">Panel principal</h2>
+            <p class="section-desc">Resumen general del centro de formación.</p>
           </div>
-          <div class="header-actions-right">
-            <button class="btn btn-secondary" onclick="switchTab('centro-json')">Centro JSON</button>
-            <button class="btn btn-primary" onclick="openModal('modalAprendiz')">Registrar aprendiz</button>
-          </div>
+          <button class="btn btn-primary" onclick="openModal('modalAprendiz')">Registrar aprendiz</button>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card" onclick="switchTab('programas')">
-            <div class="stat-label">Programas</div>
-            <div class="stat-value" id="statProgramas">0</div>
-            <div class="stat-meta">Oferta formativa</div>
-          </div>
-          <div class="stat-card" onclick="switchTab('aprendices')">
-            <div class="stat-label">Aprendices</div>
-            <div class="stat-value" id="statAprendices">0</div>
-            <div class="stat-meta" id="statAprendicesActivos">0 activos</div>
-          </div>
-          <div class="stat-card" onclick="switchTab('instructores')">
-            <div class="stat-label">Instructores</div>
-            <div class="stat-value" id="statInstructores">0</div>
-            <div class="stat-meta">Planta docente</div>
-          </div>
-          <div class="stat-card" onclick="switchTab('cursos')">
-            <div class="stat-label">Cursos</div>
-            <div class="stat-value" id="statCursos">0</div>
-            <div class="stat-meta">Formación complementaria</div>
-          </div>
-          <div class="stat-card" onclick="switchTab('matriculas')">
-            <div class="stat-label">Matrículas</div>
-            <div class="stat-value" id="statMatriculas">0</div>
-            <div class="stat-meta">Registros vinculados</div>
-          </div>
-          <div class="stat-card" onclick="switchTab('calificaciones')">
-            <div class="stat-label">Calificaciones</div>
-            <div class="stat-value" id="statCalificaciones">0</div>
-            <div class="stat-meta">Evaluaciones registradas</div>
-          </div>
-        </div>
-
-        <!-- Franja de Arquitectura en 4 Capas -->
-        <div class="architecture-strip" aria-label="Arquitectura en cuatro capas">
-          <div class="arch-step">
-            <span class="arch-tag">Capa 1</span>
-            <strong>Interfaz de usuario</strong>
-            <span>Módulos interactivos, tarjetas responsivas y validación inmediata</span>
-          </div>
-          <div class="arch-step">
-            <span class="arch-tag">Capa 2</span>
-            <strong>Servicio de comunicación</strong>
-            <span>Peticiones REST (GET, POST, PUT, PATCH y DELETE) en tiempo real</span>
-          </div>
-          <div class="arch-step">
-            <span class="arch-tag">Capa 3</span>
-            <strong>Reglas y validaciones</strong>
-            <span>Control de formatos, unicidad, fechas e integridad de registros</span>
-          </div>
-          <div class="arch-step">
-            <span class="arch-tag">Capa 4</span>
-            <strong>Respaldo JSON</strong>
-            <span>Persistencia estructurada con inspección y carga desde Centro JSON</span>
-          </div>
+          <button type="button" class="stat-card" onclick="switchTab('programas')">
+            <span class="stat-label">Programas</span>
+            <span class="stat-value" id="statProgramas">0</span>
+          </button>
+          <button type="button" class="stat-card" onclick="switchTab('aprendices')">
+            <span class="stat-label">Aprendices</span>
+            <span class="stat-value" id="statAprendices">0</span>
+            <span class="stat-meta" id="statAprendicesActivos">0 activos</span>
+          </button>
+          <button type="button" class="stat-card" onclick="switchTab('instructores')">
+            <span class="stat-label">Instructores</span>
+            <span class="stat-value" id="statInstructores">0</span>
+          </button>
+          <button type="button" class="stat-card" onclick="switchTab('cursos')">
+            <span class="stat-label">Cursos</span>
+            <span class="stat-value" id="statCursos">0</span>
+          </button>
+          <button type="button" class="stat-card" onclick="switchTab('matriculas')">
+            <span class="stat-label">Matrículas</span>
+            <span class="stat-value" id="statMatriculas">0</span>
+          </button>
+          <button type="button" class="stat-card" onclick="switchTab('calificaciones')">
+            <span class="stat-label">Calificaciones</span>
+            <span class="stat-value" id="statCalificaciones">0</span>
+          </button>
         </div>
 
         <div class="dashboard-columns">
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">Últimos aprendices registrados</h3>
-              <button class="btn-link" onclick="switchTab('aprendices')">Ver módulo</button>
+              <h3 class="card-title">Últimos aprendices</h3>
+              <button class="btn-link" onclick="switchTab('aprendices')">Ver todos</button>
             </div>
             <div class="card-body">
               <div id="dashboardRecentAprendices" class="list-compact">
@@ -249,7 +202,7 @@
           <div class="card">
             <div class="card-header">
               <h3 class="card-title">Cursos disponibles</h3>
-              <button class="btn-link" onclick="switchTab('cursos')">Ver módulo</button>
+              <button class="btn-link" onclick="switchTab('cursos')">Ver todos</button>
             </div>
             <div class="card-body">
               <div id="dashboardRecentCursos" class="list-compact">
@@ -258,6 +211,29 @@
             </div>
           </div>
         </div>
+
+        <!-- Detalle progresivo de arquitectura en 4 capas (no recarga la vista principal) -->
+        <details class="arch-disclosure">
+          <summary>Cómo funciona la plataforma (arquitectura en 4 capas)</summary>
+          <div class="architecture-strip" aria-label="Arquitectura en cuatro capas">
+            <div class="arch-step">
+              <strong>Interfaz de usuario</strong>
+              <span>Módulos académicos y validación inmediata campo a campo.</span>
+            </div>
+            <div class="arch-step">
+              <strong>Servicio de comunicación</strong>
+              <span>Peticiones REST (GET, POST, PUT, PATCH y DELETE) en tiempo real.</span>
+            </div>
+            <div class="arch-step">
+              <strong>Reglas de negocio</strong>
+              <span>Control de formatos, unicidad, fechas e integridad referencial.</span>
+            </div>
+            <div class="arch-step">
+              <strong>Respaldo JSON</strong>
+              <span>Persistencia estructurada con inspección y carga desde Centro JSON.</span>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- TAB 1: PROGRAMAS -->
@@ -460,12 +436,13 @@
         <div class="section-header json-center-header">
           <div>
             <h2 class="section-title">Centro JSON</h2>
-            <p class="section-desc">Inspecciona en vivo las respuestas REST de <code>server/db.json</code> o alimenta lotes validados con rollback automático</p>
+            <p class="section-desc">Consulta la base JSON en vivo, prueba respuestas HTTP o carga lotes validados.</p>
           </div>
           <div class="header-actions-right">
             <span class="update-clock" id="clockUpdated">Actualizado --:--:--</span>
-            <button class="btn btn-secondary" onclick="downloadCurrentJson()">Descargar db.json</button>
-            <button class="btn btn-primary" onclick="reloadJsonCenter()">Recargar JSON</button>
+            <button id="btnTest404" class="btn btn-warning btn-sm" onclick="runNotFoundTest()" title="Ejecutar prueba controlada de respuesta 404">Probar 404</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadCurrentJson()">Descargar JSON</button>
+            <button class="btn btn-primary btn-sm" onclick="reloadJsonCenter()">Recargar</button>
           </div>
         </div>
 
