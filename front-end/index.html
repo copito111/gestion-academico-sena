@@ -591,8 +591,8 @@
             <input type="number" id="programaDuracion" required min="1" max="120" value="24">
           </div>
           <div class="form-group">
-            <label for="programaEstado">Estado</label>
-            <select id="programaEstado">
+            <label for="programaEstado">Estado *</label>
+            <select id="programaEstado" required>
               <option value="true">Activo</option>
               <option value="false">Inactivo</option>
             </select>
@@ -644,18 +644,18 @@
             <input type="email" id="aprendizCorreo" required placeholder="nombre@sena.edu.co">
           </div>
           <div class="form-group">
-            <label for="aprendizTelefono">Teléfono</label>
-            <input type="text" id="aprendizTelefono" inputmode="numeric" placeholder="3001234567">
+            <label for="aprendizTelefono">Teléfono *</label>
+            <input type="text" id="aprendizTelefono" inputmode="numeric" required placeholder="3001234567">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="aprendizCiudad">Ciudad</label>
-            <input type="text" id="aprendizCiudad" placeholder="Ej: Neiva, Pitalito...">
+            <label for="aprendizCiudad">Ciudad *</label>
+            <input type="text" id="aprendizCiudad" required placeholder="Ej: Neiva, Pitalito...">
           </div>
           <div class="form-group">
-            <label for="aprendizFechaNac">Fecha de nacimiento</label>
-            <input type="date" id="aprendizFechaNac">
+            <label for="aprendizFechaNac">Fecha de nacimiento *</label>
+            <input type="date" id="aprendizFechaNac" required>
           </div>
         </div>
         <div class="modal-footer">
@@ -681,8 +681,8 @@
             <input type="text" id="instDoc" inputmode="numeric" required placeholder="Ej: 12345678">
           </div>
           <div class="form-group">
-            <label for="instEstado">Estado</label>
-            <select id="instEstado">
+            <label for="instEstado">Estado *</label>
+            <select id="instEstado" required>
               <option value="true">Activo</option>
               <option value="false">Inactivo</option>
             </select>
@@ -730,8 +730,8 @@
           <input type="text" id="cursoNombre" required placeholder="Ej: Fundamentos de Java">
         </div>
         <div class="form-group">
-          <label for="cursoDesc">Descripción</label>
-          <textarea id="cursoDesc" rows="3" placeholder="Breve descripción del curso..."></textarea>
+          <label for="cursoDesc">Descripción *</label>
+          <textarea id="cursoDesc" rows="3" required placeholder="Breve descripción del curso..."></textarea>
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -739,15 +739,15 @@
             <input type="number" id="cursoHoras" required min="1" max="1000" value="48">
           </div>
           <div class="form-group">
-            <label for="cursoInstructorId">Instructor asignado</label>
-            <select id="cursoInstructorId">
+            <label for="cursoInstructorId">Instructor asignado *</label>
+            <select id="cursoInstructorId" required>
               <option value="">Seleccione instructor...</option>
             </select>
           </div>
         </div>
         <div class="form-group">
-          <label for="cursoEstado">Estado del curso</label>
-          <select id="cursoEstado">
+          <label for="cursoEstado">Estado del curso *</label>
+          <select id="cursoEstado" required>
             <option value="Disponible">Disponible</option>
             <option value="En Curso">En Curso</option>
             <option value="Cerrado">Cerrado</option>
@@ -826,8 +826,8 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="califObservacion">Observación</label>
-          <textarea id="califObservacion" rows="3" placeholder="Observaciones del desempeño académico..."></textarea>
+          <label for="califObservacion">Observación *</label>
+          <textarea id="califObservacion" rows="3" required placeholder="Observaciones del desempeño académico..."></textarea>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeModal('modalCalificacion')">Cancelar</button>

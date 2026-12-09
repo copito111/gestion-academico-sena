@@ -167,7 +167,17 @@ test('Centro JSON: rechaza campos desconocidos, aplica orden topológico y remap
       { id: 'tmp-cur', nombre: 'Arquitectura REST SENA', descripcion: 'Curso de pruebas', horas: 40, instructorId: 'tmp-inst', estado: 'Disponible' }
     ],
     aprendices: [
-      { id: 'tmp-ap', documento: '1009876543', nombres: 'Sofía', apellidos: 'Castro', correo: 'sofia@sena.edu.co', estado: 'Activo' }
+      {
+        id: 'tmp-ap',
+        documento: '1009876543',
+        nombres: 'Sofía',
+        apellidos: 'Castro',
+        correo: 'sofia@sena.edu.co',
+        telefono: '3157778899',
+        fechaNacimiento: '2004-03-22',
+        ciudad: 'Neiva',
+        estado: 'Activo'
+      }
     ],
     instructores: [
       { id: 'tmp-inst', documento: '44556677', nombres: 'Diego', apellidos: 'Rojas', correo: 'diego@sena.edu.co', especialidad: 'APIs REST', estado: true }
@@ -221,4 +231,91 @@ test('Centro JSON: rollback compensatorio elimina registros creados en orden inv
 
   assert.equal(result.failedRollback.length, 0);
   assert.deepEqual(deletedOrder, ['matriculas:30', 'cursos:20', 'instructores:10']);
+});
+
+test('ninguna casilla puede quedar vacía en ninguno de los 6 módulos y se valida su formato específico', () => {
+  const validByCollection = {
+    programas: {
+      nombre: 'Desarrollo de Aplicaciones Móviles',
+      codigo: 'DAM-228199',
+      nivel: 'Tecnólogo',
+      duracion: 24,
+      estado: true
+    },
+    aprendices: {
+      documento: '1006667778',
+      nombres: 'Valentina',
+      apellidos: 'Morales Díaz',
+      correo: 'valentina.morales@sena.edu.co',
+      telefono: '3189990011',
+      fechaNacimiento: '2003-09-14',
+      ciudad: 'Neiva',
+      estado: 'Activo'
+    },
+    instructores: {
+      documento: '33445566',
+      nombres: 'Héctor',
+      apellidos: 'Sánchez López',
+      correo: 'hector.sanchez@sena.edu.co',
+      especialidad: 'Ingeniería de Software',
+      estado: true
+    },
+    cursos: {
+      nombre: 'Pruebas Automatizadas Web',
+      descripcion: 'Aseguramiento de calidad y pruebas end to end',
+      horas: 40,
+      instructorId: 1,
+      estado: 'Disponible'
+    },
+    matriculas: {
+      aprendizId: 2,
+      cursoId: 2,
+      fechaMatricula: '2026-11-18',
+      estado: 'Matriculado'
+    },
+    calificaciones: {
+      matriculaId: 2,
+      nota: 4.3,
+      observacion: 'Cumple con todas las evidencias de aprendizaje',
+      fecha: '2026-11-22'
+    }
+  };
+
+  for (const [collection, sample] of Object.entries(validByCollection)) {
+    const currentId = collection === 'calificaciones' ? '2' : '';
+    const okRes = ValidationService.validateCollectionRecord(collection, sample, currentId, seedDb);
+    assert.equal(okRes.error, null, `Registro válido falló en ${collection}: ${okRes.error}`);
+
+    for (const field of Object.keys(sample)) {
+      const emptyVal = typeof sample[field] === 'number' ? NaN : typeof sample[field] === 'boolean' ? '' : '';
+      const withEmpty = { ...sample, [field]: emptyVal };
+      const res = ValidationService.validateCollectionRecord(collection, withEmpty, currentId, seedDb);
+      assert.ok(
+        res.error,
+        `Se permitió campo vacío "${field}" en la colección "${collection}"`
+      );
+    }
+  }
+
+  // Validaciones de formato específico por casilla
+  assert.match(
+    ValidationService.validateCollectionRecord('aprendices', { ...validByCollection.aprendices, telefono: '318-ABC-001' }, '', seedDb).error,
+    /dígitos numéricos/i
+  );
+  assert.match(
+    ValidationService.validateCollectionRecord('aprendices', { ...validByCollection.aprendices, ciudad: 'Neiva 123' }, '', seedDb).error,
+    /no puede contener números/i
+  );
+  assert.match(
+    ValidationService.validateCollectionRecord('cursos', { ...validByCollection.cursos, descripcion: '!!!' }, '', seedDb).error,
+    /texto descriptivo válido/i
+  );
+  assert.match(
+    ValidationService.validateCollectionRecord('calificaciones', { ...validByCollection.calificaciones, observacion: '---' }, '2', seedDb).error,
+    /texto descriptivo válido/i
+  );
+  assert.match(
+    ValidationService.validateCollectionRecord('calificaciones', { ...validByCollection.calificaciones, nota: 5.5 }, '2', seedDb).error,
+    /entre 0\.0 y 5\.0/i
+  );
 });
