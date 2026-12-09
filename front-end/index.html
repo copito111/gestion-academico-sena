@@ -26,23 +26,23 @@
       </div>
       <div>
         <h1 class="brand-title">Gestión Académica SENA</h1>
-        <p class="brand-subtitle" id="brandSubtitle">Arquitectura en capas · Servidor local JSON (http://localhost:3000)</p>
+        <p class="brand-subtitle" id="brandSubtitle">Plataforma integral de formación y seguimiento académico</p>
       </div>
     </div>
 
     <div class="topbar-actions">
       <div id="serverStatus" class="status-badge checking">
         <span class="status-dot"></span>
-        <span class="status-text">Comprobando servidor...</span>
+        <span class="status-text">Conectando...</span>
       </div>
-      <button id="btnTest404" class="btn btn-warning btn-sm" onclick="runNotFoundTest()" title="Ejecutar prueba controlada de error 404 Not Found">
+      <button id="btnTest404" class="btn btn-warning btn-sm" onclick="runNotFoundTest()" title="Ejecutar prueba controlada de respuesta 404">
         Probar 404
       </button>
-      <button id="btnRefreshAll" class="btn btn-secondary btn-sm" title="Sincronizar todas las colecciones desde db.json">
+      <button id="btnRefreshAll" class="btn btn-secondary btn-sm" title="Actualizar datos en tiempo real">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
         </svg>
-        <span>Sincronizar</span>
+        <span>Actualizar</span>
       </button>
     </div>
   </header>
@@ -53,15 +53,15 @@
       <div class="sidebar-brand">
         <div class="sidebar-emblem">{ }</div>
         <div class="sidebar-brand-copy">
-          <div class="sidebar-brand-name">Centro SENA</div>
-          <div class="sidebar-brand-sub">Servidor local · db.json</div>
+          <div class="sidebar-brand-name">Portal SENA</div>
+          <div class="sidebar-brand-sub">Control académico</div>
         </div>
         <button id="btnCloseSidebar" class="btn-close-sidebar" aria-label="Cerrar menú">&times;</button>
       </div>
 
       <div class="sidebar-status-pill">
         <span class="status-dot"></span>
-        <span id="sidebarStatusText">Conectando con :3000...</span>
+        <span id="sidebarStatusText">Conectando...</span>
       </div>
 
       <nav class="nav-menu" aria-label="Módulos del sistema">
@@ -72,7 +72,7 @@
             <rect x="14" y="12" width="7" height="9"/>
             <rect x="3" y="16" width="7" height="5"/>
           </svg>
-          <span>Resumen</span>
+          <span>Panel principal</span>
         </button>
 
         <div class="sidebar-section-label">Módulos académicos</div>
@@ -167,12 +167,12 @@
       <section id="tab-dashboard" class="tab-pane active">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Panel académico en tiempo real</h2>
-            <p class="section-desc">Sincronización directa sobre los seis módulos del SENA en <code>server/db.json</code></p>
+            <h2 class="section-title">Panel de control académico</h2>
+            <p class="section-desc">Consulta indicadores, administra registros y supervisa el proceso formativo en tiempo real.</p>
           </div>
           <div class="header-actions-right">
-            <button class="btn btn-secondary" onclick="switchTab('centro-json')">Abrir Centro JSON</button>
-            <button class="btn btn-primary" onclick="openModal('modalAprendiz')">Nuevo aprendiz</button>
+            <button class="btn btn-secondary" onclick="switchTab('centro-json')">Centro JSON</button>
+            <button class="btn btn-primary" onclick="openModal('modalAprendiz')">Registrar aprendiz</button>
           </div>
         </div>
 
@@ -213,23 +213,23 @@
         <div class="architecture-strip" aria-label="Arquitectura en cuatro capas">
           <div class="arch-step">
             <span class="arch-tag">Capa 1</span>
-            <strong>Cliente (Frontend)</strong>
-            <span><code>front-end/index.html</code>, <code>app.js</code> y validación instantánea</span>
+            <strong>Interfaz de usuario</strong>
+            <span>Módulos interactivos, tarjetas responsivas y validación inmediata</span>
           </div>
           <div class="arch-step">
             <span class="arch-tag">Capa 2</span>
-            <strong>Servicio HTTP (API)</strong>
-            <span><code>services/api.js</code> con Fetch <code>async/await</code> (GET/POST/PUT/PATCH/DELETE)</span>
+            <strong>Servicio de comunicación</strong>
+            <span>Peticiones REST (GET, POST, PUT, PATCH y DELETE) en tiempo real</span>
           </div>
           <div class="arch-step">
             <span class="arch-tag">Capa 3</span>
-            <strong>Negocio y Backend local</strong>
-            <span><code>services/validators.js</code> + <code>json-server</code> en puerto <code>3000</code></span>
+            <strong>Reglas y validaciones</strong>
+            <span>Control de formatos, unicidad, fechas e integridad de registros</span>
           </div>
           <div class="arch-step">
             <span class="arch-tag">Capa 4</span>
-            <strong>Persistencia JSON</strong>
-            <span><code>server/db.json</code> con seis colecciones e integridad referencial</span>
+            <strong>Respaldo JSON</strong>
+            <span>Persistencia estructurada con inspección y carga desde Centro JSON</span>
           </div>
         </div>
 
@@ -265,7 +265,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Programas de formación</h2>
-            <p class="section-desc">Catálogo técnico y tecnológico con validación de código único y duración</p>
+            <p class="section-desc">Administra la oferta técnica, tecnológica y complementaria vigente del centro.</p>
           </div>
           <button class="btn btn-primary" onclick="openModal('modalPrograma')">Nuevo programa</button>
         </div>
@@ -287,7 +287,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Gestión de aprendices</h2>
-            <p class="section-desc">CRUD completo, cambio rápido de estado vía <code>PATCH</code> y validación de documento único</p>
+            <p class="section-desc">Registra, consulta, actualiza y administra el estado activo o inactivo de cada aprendiz.</p>
           </div>
           <button class="btn btn-primary" onclick="openModal('modalAprendiz')">Agregar aprendiz</button>
         </div>
@@ -328,7 +328,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Equipo de instructores</h2>
-            <p class="section-desc">Administración del personal docente, especialidad y activación mediante <code>PATCH</code></p>
+            <p class="section-desc">Gestiona el personal docente, su especialidad técnica y disponibilidad activa.</p>
           </div>
           <button class="btn btn-primary" onclick="openModal('modalInstructor')">Agregar instructor</button>
         </div>
@@ -364,7 +364,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Cursos de formación</h2>
-            <p class="section-desc">Oferta de cursos, intensidad horaria e instructor asignado con integridad referencial</p>
+            <p class="section-desc">Controla los cursos ofertados, su intensidad horaria y el instructor responsable.</p>
           </div>
           <button class="btn btn-primary" onclick="openModal('modalCurso')">Nuevo curso</button>
         </div>
@@ -400,7 +400,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Matrículas académicas</h2>
-            <p class="section-desc">Vinculación de aprendices activos a cursos disponibles y acceso directo a calificación</p>
+            <p class="section-desc">Vincula aprendices activos a cursos disponibles y registra su evaluación académica.</p>
           </div>
           <button class="btn btn-primary" onclick="openModal('modalMatricula')">Nueva matrícula</button>
         </div>
@@ -430,7 +430,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Registro de calificaciones</h2>
-            <p class="section-desc">Evaluación de aprendices (0.0 a 5.0) con alerta visual para notas inferiores a 3.0</p>
+            <p class="section-desc">Seguimiento de notas (0.0 a 5.0) con alerta visual automática para notas inferiores a 3.0.</p>
           </div>
           <button class="btn btn-primary" onclick="switchTab('matriculas')">Calificar desde matrículas</button>
         </div>

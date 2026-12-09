@@ -50,7 +50,7 @@ async function waitForServer(url, timeoutMs = 15000) {
 test('integración HTTP contra json-server local (GET, POST, PUT, PATCH, DELETE y 404)', async (t) => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sena-json-test-'));
   const tmpDb = path.join(tmpDir, 'db.json');
-  fs.copyFileSync(path.join(__dirname, '..', 'server', 'db.json'), tmpDb);
+  fs.copyFileSync(path.join(__dirname, 'fixtures', 'seed-db.json'), tmpDb);
 
   const jsonServerBin = path.join(__dirname, '..', 'server', 'node_modules', 'json-server', 'lib', 'bin.js');
   const serverProc = spawn(process.execPath, [jsonServerBin, tmpDb, '--port', String(TEST_PORT)], {
