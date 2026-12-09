@@ -83,7 +83,12 @@ const VALIDATION_RULES = {
   horasCurso: { min: 1, max: 1000 },
   nota: { min: 0, max: 5 },
   minBirthDate: '1920-01-01',
-  minAgeYears: 12,
+  minAgeYears: 10,
+  minExceptionalAgeYears: 10,
+  minVirtualAgeYears: 14,
+  minPresencialAgeYears: 16,
+  adultAgeYears: 18,
+  maxAgeYears: 100,
   minAcademicDate: '2000-01-01'
 };
 
@@ -233,6 +238,73 @@ function validateCityValue(rawValue) {
   return null;
 }
 
+function evaluateSenaAgeEligibility(rawValue, referenceIso = getTodayIsoLocal()) {
+  const value = String(rawValue ?? '').trim();
+  if (!value || !isValidIsoDate(value) || value >= referenceIso) {
+    return null;
+  }
+
+  const age = calculateAgeFromIso(value, referenceIso);
+
+  if (age < VALIDATION_RULES.minExceptionalAgeYears) {
+    return {
+      allowed: false,
+      age,
+      category: 'no_admitido',
+      tone: 'error',
+      message: `Edad no admitida (${age} años): el SENA Colombia admite desde ${VALIDATION_RULES.minVirtualAgeYears} años (virtual/Articulación con la Media), ${VALIDATION_RULES.minPresencialAgeYears} años (titulada presencial) y excepcionalmente desde ${VALIDATION_RULES.minExceptionalAgeYears} años por talento excepcional avalado (MEN).`
+    };
+  }
+
+  if (age > VALIDATION_RULES.maxAgeYears) {
+    return {
+      allowed: false,
+      age,
+      category: 'fuera_de_rango',
+      tone: 'error',
+      message: `Fecha incoherente (${age} años): el SENA Colombia no tiene límite legal de edad máxima para ingresar o graduarse, pero supera el rango técnico verificable (máximo ${VALIDATION_RULES.maxAgeYears} años).`
+    };
+  }
+
+  if (age < VALIDATION_RULES.minVirtualAgeYears) {
+    return {
+      allowed: true,
+      age,
+      category: 'talento_excepcional',
+      tone: 'warning',
+      message: `Talento excepcional (${age} años): ingreso excepcional SENA/MEN (Decreto 1290/2009, valoración de razonamiento y CI >= 120) con autorización de acudiente legal.`
+    };
+  }
+
+  if (age < VALIDATION_RULES.minPresencialAgeYears) {
+    return {
+      allowed: true,
+      age,
+      category: 'media_virtual',
+      tone: 'info',
+      message: `Edad SENA Media/Virtual (${age} años): apto para formación virtual, cursos complementarios o Articulación con la Media (requiere acudiente legal).`
+    };
+  }
+
+  if (age < VALIDATION_RULES.adultAgeYears) {
+    return {
+      allowed: true,
+      age,
+      category: 'titulada_menor',
+      tone: 'info',
+      message: `Edad SENA Titulada (${age} años): apto para Técnico/Tecnólogo presencial y virtual (menor de edad, requiere autorización de acudiente).`
+    };
+  }
+
+  return {
+    allowed: true,
+    age,
+    category: 'estandar_adulto',
+    tone: 'success',
+    message: `Edad SENA Colombia (${age} años): apto para todos los niveles de formación y graduación (sin límite legal de edad máxima).`
+  };
+}
+
 function validateBirthDateValue(rawValue, referenceIso = getTodayIsoLocal()) {
   const value = String(rawValue ?? '').trim();
   if (!value) return 'La fecha de nacimiento es obligatoria.';
@@ -245,8 +317,9 @@ function validateBirthDateValue(rawValue, referenceIso = getTodayIsoLocal()) {
   if (value < VALIDATION_RULES.minBirthDate) {
     return `La fecha de nacimiento no puede ser anterior a ${VALIDATION_RULES.minBirthDate}.`;
   }
-  if (calculateAgeFromIso(value, referenceIso) < VALIDATION_RULES.minAgeYears) {
-    return `Edad incoherente: el aprendiz debe tener al menos ${VALIDATION_RULES.minAgeYears} años.`;
+  const eligibility = evaluateSenaAgeEligibility(value, referenceIso);
+  if (eligibility && !eligibility.allowed) {
+    return eligibility.message;
   }
   return null;
 }
@@ -785,6 +858,7 @@ const ValidationService = {
   getTodayIsoLocal,
   isValidIsoDate,
   calculateAgeFromIso,
+  evaluateSenaAgeEligibility,
   parseStrictInteger,
   parseStrictFloat,
   parseReferenceId,

@@ -319,3 +319,85 @@ test('ninguna casilla puede quedar vacía en ninguno de los 6 módulos y se vali
     /entre 0\.0 y 5\.0/i
   );
 });
+
+test('SENA Colombia: valida franjas de edad (talento excepcional 10-13, Media/Virtual 14-15, Titulada 16-17, adultos sin tope legal y rechazos <10 / >100)', () => {
+  const ref = '2026-12-09';
+
+  const tooYoung = ValidationService.evaluateSenaAgeEligibility('2018-06-15', ref);
+  assert.equal(tooYoung.allowed, false);
+  assert.equal(tooYoung.category, 'no_admitido');
+  assert.equal(tooYoung.age, 8);
+  assert.match(tooYoung.message, /talento excepcional/i);
+
+  const gifted = ValidationService.evaluateSenaAgeEligibility('2014-05-10', ref);
+  assert.equal(gifted.allowed, true);
+  assert.equal(gifted.category, 'talento_excepcional');
+  assert.equal(gifted.tone, 'warning');
+  assert.equal(gifted.age, 12);
+  assert.match(gifted.message, /Decreto 1290|CI >= 120/i);
+
+  const mediaVirtual = ValidationService.evaluateSenaAgeEligibility('2011-04-20', ref);
+  assert.equal(mediaVirtual.allowed, true);
+  assert.equal(mediaVirtual.category, 'media_virtual');
+  assert.equal(mediaVirtual.tone, 'info');
+  assert.equal(mediaVirtual.age, 15);
+  assert.match(mediaVirtual.message, /Articulación con la Media/i);
+
+  const tituladaMenor = ValidationService.evaluateSenaAgeEligibility('2009-08-01', ref);
+  assert.equal(tituladaMenor.allowed, true);
+  assert.equal(tituladaMenor.category, 'titulada_menor');
+  assert.equal(tituladaMenor.tone, 'info');
+  assert.equal(tituladaMenor.age, 17);
+
+  const seniorAdult = ValidationService.evaluateSenaAgeEligibility('1944-03-15', ref);
+  assert.equal(seniorAdult.allowed, true);
+  assert.equal(seniorAdult.category, 'estandar_adulto');
+  assert.equal(seniorAdult.tone, 'success');
+  assert.equal(seniorAdult.age, 82);
+  assert.match(seniorAdult.message, /sin límite legal de edad máxima/i);
+
+  const overTechCap = ValidationService.evaluateSenaAgeEligibility('1921-01-10', ref);
+  assert.equal(overTechCap.allowed, false);
+  assert.equal(overTechCap.category, 'fuera_de_rango');
+  assert.equal(overTechCap.age, 105);
+  assert.match(overTechCap.message, /máximo 100 años/i);
+
+  // Verificación integrada sobre validateCollectionRecord('aprendices', ...) con fechas relativas a hoy
+  const [todayYear, todayMonth, todayDay] = ValidationService.getTodayIsoLocal().split('-').map(Number);
+  const isoYearsAgo = (years) => {
+    const safeDay = String(Math.min(todayDay, 28)).padStart(2, '0');
+    const safeMonth = String(todayMonth).padStart(2, '0');
+    return `${todayYear - years}-${safeMonth}-${safeDay}`;
+  };
+
+  const baseAprendiz = {
+    documento: '1007778889',
+    nombres: 'Samuel David',
+    apellidos: 'Quintero Ríos',
+    correo: 'samuel.quintero@sena.edu.co',
+    telefono: '3108887766',
+    ciudad: 'Bogotá',
+    estado: 'Activo'
+  };
+
+  assert.match(
+    ValidationService.validateCollectionRecord('aprendices', { ...baseAprendiz, fechaNacimiento: isoYearsAgo(9) }, '', seedDb).error,
+    /Edad no admitida/i
+  );
+  assert.equal(
+    ValidationService.validateCollectionRecord('aprendices', { ...baseAprendiz, fechaNacimiento: isoYearsAgo(12) }, '', seedDb).error,
+    null
+  );
+  assert.equal(
+    ValidationService.validateCollectionRecord('aprendices', { ...baseAprendiz, fechaNacimiento: isoYearsAgo(15) }, '', seedDb).error,
+    null
+  );
+  assert.equal(
+    ValidationService.validateCollectionRecord('aprendices', { ...baseAprendiz, fechaNacimiento: isoYearsAgo(82) }, '', seedDb).error,
+    null
+  );
+  assert.match(
+    ValidationService.validateCollectionRecord('aprendices', { ...baseAprendiz, fechaNacimiento: isoYearsAgo(105) }, '', seedDb).error,
+    /rango técnico verificable|rango histórico/i
+  );
+});
