@@ -89,8 +89,11 @@ function createApiClient(baseUrl = API_BASE, fetchImpl = typeof fetch === 'funct
 
     const options = {
       method,
+      cache: 'no-store',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        Pragma: 'no-cache'
       }
     };
 

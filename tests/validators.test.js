@@ -60,8 +60,8 @@ test('aprendices: valida documento numérico, ceros iniciales, secuencias repeti
 
 test('programas: admite códigos alfanuméricos SENA (ADSO/DSI/228106) y bloquea duplicados sin importar mayúsculas', () => {
   const validProg = {
-    nombre: 'Gestión de Redes de Datos',
-    codigo: 'GRD-228183',
+    nombre: 'Gestión de Seguridad Informática',
+    codigo: 'GSI-228199',
     nivel: 'Tecnólogo',
     duracion: 24,
     estado: true

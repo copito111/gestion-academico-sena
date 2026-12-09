@@ -47,35 +47,40 @@ async function waitForServer(url, timeoutMs = 15000) {
   throw new Error(`json-server no respondió en ${url} tras ${timeoutMs}ms`);
 }
 
-test('integración HTTP contra json-server local (GET, POST, PUT, PATCH, DELETE y 404)', async (t) => {
+test('integración HTTP contra server.mjs (CRUD, no-store, 404 y persistencia tras reinicio)', async (t) => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sena-json-test-'));
   const tmpDb = path.join(tmpDir, 'db.json');
   fs.copyFileSync(path.join(__dirname, 'fixtures', 'seed-db.json'), tmpDb);
 
-  const jsonServerBin = path.join(__dirname, '..', 'server', 'node_modules', 'json-server', 'lib', 'bin.js');
-  const serverProc = spawn(process.execPath, [jsonServerBin, tmpDb, '--port', String(TEST_PORT)], {
+  const serverEntry = path.join(__dirname, '..', 'server', 'server.mjs');
+  const startServer = () => spawn(process.execPath, [serverEntry, tmpDb, '--port', String(TEST_PORT)], {
     stdio: 'ignore'
   });
 
+  let serverProc = startServer();
   t.after(() => {
-    serverProc.kill();
+    if (serverProc && !serverProc.killed) serverProc.kill();
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
   await waitForServer(BASE_URL);
   const api = createApiClient(BASE_URL);
 
-  // 1. GET de las 6 colecciones
+  // 0. Verificar cabecera anti-caché en respuestas REST
+  const rawRes = await fetch(`${BASE_URL}/aprendices`);
+  assert.match(rawRes.headers.get('cache-control') || '', /no-store/i);
+
+  // 1. GET de las 6 colecciones pobladas
   const all = await api.fetchAllCollections();
   assert.equal(all.status, 200);
-  assert.equal(all.data.programas.length, 2);
-  assert.equal(all.data.aprendices.length, 3);
-  assert.equal(all.data.instructores.length, 2);
-  assert.equal(all.data.cursos.length, 3);
-  assert.equal(all.data.matriculas.length, 4);
-  assert.equal(all.data.calificaciones.length, 3);
+  assert.equal(all.data.programas.length, 6);
+  assert.equal(all.data.aprendices.length, 8);
+  assert.equal(all.data.instructores.length, 5);
+  assert.equal(all.data.cursos.length, 6);
+  assert.equal(all.data.matriculas.length, 8);
+  assert.equal(all.data.calificaciones.length, 6);
 
-  // 2. POST crear aprendiz
+  // 2. POST crear aprendiz y verificar persistencia real en disco tras reiniciar el servidor
   const created = await api.createRecord('aprendices', {
     documento: '1007778889',
     nombres: 'Valeria',
@@ -89,6 +94,16 @@ test('integración HTTP contra json-server local (GET, POST, PUT, PATCH, DELETE 
   assert.equal(created.status, 201);
   const newId = created.data.id;
   assert.ok(newId);
+
+  // Reiniciar servidor sobre el mismo db.json para comprobar persistencia absoluta
+  serverProc.kill();
+  await new Promise(resolve => setTimeout(resolve, 300));
+  serverProc = startServer();
+  await waitForServer(BASE_URL);
+
+  const afterRestart = await api.getById('aprendices', newId);
+  assert.equal(afterRestart.status, 200);
+  assert.equal(afterRestart.data.documento, '1007778889');
 
   // 3. PUT actualizar aprendiz
   const updated = await api.updateRecord('aprendices', newId, {
