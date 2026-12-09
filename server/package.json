@@ -1,11 +1,11 @@
 {
   "name": "gestion-academico-sena-server",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Servidor local RESTful con json-server y persistencia en db.json para Gestión Académica SENA.",
   "main": "index.js",
   "scripts": {
-    "start": "json-server db.json --static ../front-end --port 3000",
-    "dev": "json-server db.json --static ../front-end --port 3000",
+    "start": "node server.mjs db.json --static ../front-end --port 3000",
+    "dev": "node server.mjs db.json --static ../front-end --port 3000",
     "api": "json-server db.json --port 3000"
   },
   "keywords": [

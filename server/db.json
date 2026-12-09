@@ -15,6 +15,38 @@
       "nivel": "Técnico",
       "duracion": 15,
       "estado": true
+    },
+    {
+      "id": "3",
+      "nombre": "Gestión de Redes de Datos",
+      "codigo": "GRD-228183",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "4",
+      "nombre": "Programación de Software",
+      "codigo": "PSW-233104",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true
+    },
+    {
+      "id": "5",
+      "nombre": "Desarrollo de Videojuegos y Entornos Interactivos",
+      "codigo": "DVEI-228108",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "6",
+      "nombre": "Seguridad en Bases de Datos",
+      "codigo": "SBD-217219",
+      "nivel": "Especialización",
+      "duracion": 6,
+      "estado": true
     }
   ],
   "aprendices": [
@@ -23,7 +55,7 @@
       "documento": "1001234567",
       "nombres": "Juan David",
       "apellidos": "Pérez López",
-      "correo": "juan.perez@example.com",
+      "correo": "juan.perez@sena.edu.co",
       "telefono": "3001234567",
       "fechaNacimiento": "2003-05-15",
       "ciudad": "Neiva",
@@ -34,7 +66,7 @@
       "documento": "1002345678",
       "nombres": "María Fernanda",
       "apellidos": "Gómez Ruiz",
-      "correo": "maria.gomez@example.com",
+      "correo": "maria.gomez@sena.edu.co",
       "telefono": "3109876543",
       "fechaNacimiento": "2002-08-20",
       "ciudad": "Pitalito",
@@ -45,11 +77,66 @@
       "documento": "1003456789",
       "nombres": "Andrés Felipe",
       "apellidos": "Rodríguez Díaz",
-      "correo": "andres.rodriguez@example.com",
+      "correo": "andres.rodriguez@sena.edu.co",
       "telefono": "3204567890",
       "fechaNacimiento": "2004-01-10",
       "ciudad": "Neiva",
       "estado": "Inactivo"
+    },
+    {
+      "id": "4",
+      "documento": "1004567891",
+      "nombres": "Camila Andrea",
+      "apellidos": "Vargas Quintero",
+      "correo": "camila.vargas@sena.edu.co",
+      "telefono": "3156789012",
+      "fechaNacimiento": "2003-11-04",
+      "ciudad": "Garzón",
+      "estado": "Activo"
+    },
+    {
+      "id": "5",
+      "documento": "1005678912",
+      "nombres": "Santiago José",
+      "apellidos": "Morales Trujillo",
+      "correo": "santiago.morales@sena.edu.co",
+      "telefono": "3182345678",
+      "fechaNacimiento": "2001-07-22",
+      "ciudad": "Neiva",
+      "estado": "Activo"
+    },
+    {
+      "id": "6",
+      "documento": "1006789123",
+      "nombres": "Valentina",
+      "apellidos": "Castro Herrera",
+      "correo": "valentina.castro@sena.edu.co",
+      "telefono": "3123456789",
+      "fechaNacimiento": "2004-04-18",
+      "ciudad": "La Plata",
+      "estado": "Activo"
+    },
+    {
+      "id": "7",
+      "documento": "1007891234",
+      "nombres": "Sebastián",
+      "apellidos": "Ospina Medina",
+      "correo": "sebastian.ospina@sena.edu.co",
+      "telefono": "3145678901",
+      "fechaNacimiento": "2002-12-09",
+      "ciudad": "Pitalito",
+      "estado": "Activo"
+    },
+    {
+      "id": "8",
+      "documento": "1008912345",
+      "nombres": "Laura Sofía",
+      "apellidos": "Cárdenas Muñoz",
+      "correo": "laura.cardenas@sena.edu.co",
+      "telefono": "3117890123",
+      "fechaNacimiento": "2003-09-27",
+      "ciudad": "Rivera",
+      "estado": "Activo"
     }
   ],
   "instructores": [
@@ -58,7 +145,7 @@
       "documento": "12345678",
       "nombres": "Carlos",
       "apellidos": "Ramírez",
-      "correo": "carlos.ramirez@example.com",
+      "correo": "carlos.ramirez@sena.edu.co",
       "especialidad": "Desarrollo de Software",
       "estado": true
     },
@@ -67,8 +154,35 @@
       "documento": "87654321",
       "nombres": "Laura",
       "apellidos": "Martínez",
-      "correo": "laura.martinez@example.com",
+      "correo": "laura.martinez@sena.edu.co",
       "especialidad": "Bases de Datos",
+      "estado": true
+    },
+    {
+      "id": "3",
+      "documento": "23456789",
+      "nombres": "Jorge Eduardo",
+      "apellidos": "Salazar Rojas",
+      "correo": "jorge.salazar@sena.edu.co",
+      "especialidad": "Redes y Ciberseguridad",
+      "estado": true
+    },
+    {
+      "id": "4",
+      "documento": "34567891",
+      "nombres": "Diana Patricia",
+      "apellidos": "Mendoza Cruz",
+      "correo": "diana.mendoza@sena.edu.co",
+      "especialidad": "Diseño UI/UX y Frontend",
+      "estado": true
+    },
+    {
+      "id": "5",
+      "documento": "45678912",
+      "nombres": "Héctor Fabio",
+      "apellidos": "Lozano Perdomo",
+      "correo": "hector.lozano@sena.edu.co",
+      "especialidad": "Arquitectura Cloud y APIs",
       "estado": true
     }
   ],
@@ -76,7 +190,7 @@
     {
       "id": "1",
       "nombre": "Fundamentos de Java",
-      "descripcion": "Introducción a la programación orientada a objetos",
+      "descripcion": "Introducción a la programación orientada a objetos y colecciones",
       "horas": 60,
       "instructorId": 1,
       "estado": "Disponible"
@@ -84,7 +198,7 @@
     {
       "id": "2",
       "nombre": "Bases de Datos SQL",
-      "descripcion": "Diseño y consultas de bases de datos relacionales",
+      "descripcion": "Diseño, normalización y consultas avanzadas en bases relacionales",
       "horas": 48,
       "instructorId": 2,
       "estado": "Disponible"
@@ -92,10 +206,34 @@
     {
       "id": "3",
       "nombre": "Desarrollo Web con React",
-      "descripcion": "Desarrollo de interfaces web modernas",
+      "descripcion": "Construcción de interfaces modernas responsivas y consumo de APIs",
       "horas": 60,
-      "instructorId": 1,
+      "instructorId": 4,
+      "estado": "En Curso"
+    },
+    {
+      "id": "4",
+      "nombre": "APIs REST con Node.js",
+      "descripcion": "Arquitectura en capas, endpoints RESTful y persistencia JSON",
+      "horas": 48,
+      "instructorId": 5,
       "estado": "Disponible"
+    },
+    {
+      "id": "5",
+      "nombre": "Ciberseguridad y Redes",
+      "descripcion": "Protección de servicios web, protocolos seguros y auditoría",
+      "horas": 40,
+      "instructorId": 3,
+      "estado": "Disponible"
+    },
+    {
+      "id": "6",
+      "nombre": "Diseño de Interfaces Responsivas",
+      "descripcion": "Accesibilidad WCAG, diseño adaptativo para móviles, tablets y TV",
+      "horas": 36,
+      "instructorId": 4,
+      "estado": "En Curso"
     }
   ],
   "matriculas": [
@@ -126,6 +264,34 @@
       "cursoId": 3,
       "fechaMatricula": "2026-11-04",
       "estado": "Retirado"
+    },
+    {
+      "id": "5",
+      "aprendizId": 4,
+      "cursoId": 3,
+      "fechaMatricula": "2026-11-05",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "6",
+      "aprendizId": 5,
+      "cursoId": 4,
+      "fechaMatricula": "2026-11-06",
+      "estado": "Finalizado"
+    },
+    {
+      "id": "7",
+      "aprendizId": 6,
+      "cursoId": 5,
+      "fechaMatricula": "2026-11-08",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "8",
+      "aprendizId": 7,
+      "cursoId": 6,
+      "fechaMatricula": "2026-11-10",
+      "estado": "Matriculado"
     }
   ],
   "calificaciones": [
@@ -133,22 +299,43 @@
       "id": "1",
       "matriculaId": 1,
       "nota": 4.5,
-      "observacion": "Excelente desempeño",
+      "observacion": "Excelente desempeño en programación orientada a objetos",
       "fecha": "2026-11-15"
     },
     {
       "id": "2",
       "matriculaId": 2,
       "nota": 3.8,
-      "observacion": "Buen desempeño",
+      "observacion": "Buen desempeño en diseño de consultas SQL",
       "fecha": "2026-11-16"
     },
     {
       "id": "3",
       "matriculaId": 3,
       "nota": 2.5,
-      "observacion": "Requiere refuerzo",
+      "observacion": "Requiere refuerzo en estructuras de control y pruebas",
       "fecha": "2026-11-17"
+    },
+    {
+      "id": "4",
+      "matriculaId": 5,
+      "nota": 4.8,
+      "observacion": "Sobresaliente entrega de componentes web responsivos",
+      "fecha": "2026-11-20"
+    },
+    {
+      "id": "5",
+      "matriculaId": 6,
+      "nota": 4.2,
+      "observacion": "Implementación completa de API REST con validaciones",
+      "fecha": "2026-11-22"
+    },
+    {
+      "id": "6",
+      "matriculaId": 7,
+      "nota": 3.6,
+      "observacion": "Cumple con los criterios de seguridad y protocolos de red",
+      "fecha": "2026-11-24"
     }
   ]
 }
