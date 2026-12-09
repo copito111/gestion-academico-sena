@@ -253,7 +253,7 @@ function handleFileUpload(event) {
   event.target.value = '';
 }
 
-function loadTemplate(type) {
+function loadTemplate(type, { silent = false } = {}) {
   const tpl = getJsonTemplates()[type];
   if (!tpl) return;
   const targetSelect = document.getElementById('feedTarget');
@@ -262,13 +262,15 @@ function loadTemplate(type) {
   const payload = { [tpl.target]: tpl.data };
   const editor = document.getElementById('jsonEditor');
   if (editor) editor.value = JSON.stringify(payload, null, 2);
-  showToast(`Plantilla de ${type} cargada`, 'info');
+  if (!silent) {
+    showToast(`Plantilla de ${type} cargada`, 'info');
+  }
 }
 
 function initDefaultEditorTemplate() {
   const editor = document.getElementById('jsonEditor');
   if (editor && !editor.value.trim()) {
-    loadTemplate('aprendices');
+    loadTemplate('aprendices', { silent: true });
   }
 }
 
