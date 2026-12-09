@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollNavBehavior();
   setupInstantFieldValidation();
   startClock();
-  fetchAllData({ showHttpToast: true });
+  fetchAllData({ showHttpToast: false });
   initDefaultEditorTemplate();
 
   const btnRefresh = document.getElementById('btnRefreshAll');
@@ -166,6 +166,8 @@ function updateServerStatus(online, text) {
   if (badge) {
     badge.className = 'status-badge';
     badge.classList.add(online === true ? 'online' : online === false ? 'offline' : 'checking');
+    badge.setAttribute('title', text);
+    badge.setAttribute('aria-label', `Estado del servicio: ${text}`);
     const statusText = badge.querySelector('.status-text');
     if (statusText) statusText.textContent = text;
   }
@@ -481,7 +483,7 @@ function renderMatriculas() {
       const baja = Number(calif.nota) < 3.0;
       califHtml = `
         <div class="grade-cell-trigger cell-stack" onclick="openModalCalificacion('${escapeHtml(String(mat.id))}')">
-          <strong style="color: ${baja ? '#dc2626' : '#2b7e00'}">${escapeHtml(String(calif.nota))}</strong>
+          <strong class="${baja ? 'grade-low' : 'grade-pass'}">${escapeHtml(String(calif.nota))}</strong>
           <small class="text-muted">${escapeHtml(calif.observacion || '')}</small>
         </div>
       `;
@@ -534,7 +536,7 @@ function renderCalificaciones() {
         <td data-label="Curso">${escapeHtml(curNombre)}</td>
         <td data-label="Nota">
           <span class="grade-inline">
-            <strong style="color: ${notaBaja ? '#dc2626' : '#2b7e00'}">${escapeHtml(String(cal.nota))}</strong>
+            <strong class="${notaBaja ? 'grade-low' : 'grade-pass'}">${escapeHtml(String(cal.nota))}</strong>
             <span class="chip ${notaBaja ? 'chip-inactivo' : 'chip-active'}">${notaBaja ? 'Bajo 3.0' : 'Aprobada'}</span>
           </span>
         </td>
