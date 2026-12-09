@@ -1,6 +1,6 @@
 {
   "name": "gestion-academico-sena-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Servidor local RESTful con json-server y persistencia en db.json para Gestión Académica SENA.",
   "main": "index.js",
   "scripts": {
