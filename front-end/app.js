@@ -745,6 +745,7 @@ function setupInstantFieldValidation() {
       const handler = () => validateFormFieldElement(formId, inputId, state, true);
       el.addEventListener('input', handler);
       el.addEventListener('change', handler);
+      el.addEventListener('blur', handler);
       el.addEventListener('paste', () => setTimeout(handler, 0));
     });
   });
