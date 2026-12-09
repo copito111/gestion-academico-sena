@@ -14,6 +14,17 @@ Sin cambios pendientes por publicar.
 
 ---
 
+## [1.3.0] - 2026-12-09
+
+Versión publicada en `main` (release [`v1.3.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.3.0)).
+
+### Mejorado y Simplificado (`feat` / `style`)
+- `feat(ui):` refinamiento visual aplicando la skill global **Impeccable** (`distill` + `craft-floor`, `0` hallazgos en `impeccable detect`): barra superior compacta, eliminación de tarjetas anidadas y barras decorativas unilaterales, tipografía `DM Sans` + `JetBrains Mono`, contraste WCAG AA+ (`#247300`), detalle progresivo de arquitectura en 4 capas y traslado de `Probar 404` a **Centro JSON** (`bb905da`, `PR #24`).
+- `feat(ui):` cierre/ocultamiento automático de la barra de navegación (y del menú lateral móvil) al desplazar el scroll hacia abajo, con reaparición suave al subir (`setupScrollNavBehavior` en [`front-end/app.js`](front-end/app.js)).
+- `style(ui):` escala estandarizada de `z-index` desde `1000` (`--z-nav: 1000`, `--z-sidebar-overlay: 1050`, `--z-sidebar: 1100`, `--z-modal: 1200`, `--z-toast: 1300`) en [`front-end/styles.css`](front-end/styles.css).
+
+---
+
 ## [1.2.0] - 2026-12-09
 
 Versión publicada en `main` (release [`v1.2.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.2.0)).
@@ -83,3 +94,8 @@ Esta tabla registra cada promoción o intercambio de cambios entre las ramas ofi
 | 2026-12-09 | `docs/release-1.2.0` | `develop` | `PR #21` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.2.0` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `develop` | `qa` | `PR #22` | `release(qa):` sincronización de versión `1.2.0` hacia `qa` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `qa` | `main` | `PR #23` / `v1.2.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.2.0`** | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `feat/impeccable-distill-nav-scroll` | `develop` | `PR #24` | `feat(ui):` simplificación Impeccable (`0` hallazgos), auto-ocultamiento del nav al bajar scroll y `z-index >= 1000` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #25` | `release(qa):` promoción del rediseño Impeccable y validación en entorno aislado (`git worktree`, `npm ci`, `10/10` tests) | `copito111` | Ninguno | Verificado (Entorno aislado OK) |
+| 2026-12-09 | `docs/release-1.3.0` | `develop` | `PR #26` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.3.0` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #27` | `release(qa):` sincronización de versión `1.3.0` hacia `qa` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `qa` | `main` | `PR #28` / `v1.3.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.3.0`** | `copito111` | Ninguno | Verificado |
