@@ -1211,6 +1211,36 @@ textarea:focus-visible {
   display: block;
 }
 
+.field-hint-msg {
+  display: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.15rem;
+}
+
+.field-hint-msg.visible {
+  display: block;
+}
+
+.field-hint-msg.hint-success {
+  background: var(--sena-green-soft);
+  color: var(--sena-green-deep);
+}
+
+.field-hint-msg.hint-info {
+  background: var(--surface-subtle);
+  color: var(--info);
+  border: 1px solid var(--border);
+}
+
+.field-hint-msg.hint-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
 .calif-context {
   font-size: 0.89rem;
   color: var(--text-muted);
