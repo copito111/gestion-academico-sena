@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function updateEndpointLabels() {
   const subtitle = document.getElementById('brandSubtitle');
   if (subtitle) {
-    subtitle.textContent = `Arquitectura en capas · Servidor local JSON (${ApiService.baseUrl})`;
+    subtitle.textContent = 'Plataforma integral de formación y seguimiento académico';
   }
 }
 
@@ -90,24 +90,24 @@ async function syncStateFromServer() {
   state.matriculas = [...collections.matriculas];
   state.calificaciones = [...collections.calificaciones];
   state.serverOnline = true;
-  updateServerStatus(true, `Conectado · ${ApiService.baseUrl}`);
+  updateServerStatus(true, 'Sistema en línea');
 
   return { state, result };
 }
 
 async function fetchAllData({ showHttpToast = false } = {}) {
-  updateServerStatus(null, 'Comprobando conexión...');
+  updateServerStatus(null, 'Conectando...');
   try {
     const { result } = await syncStateFromServer();
     renderAll();
     if (showHttpToast) {
-      notifyHttpSuccess(result, 'Colecciones sincronizadas desde server/db.json');
+      notifyHttpSuccess(result, 'Información académica actualizada');
     }
   } catch (err) {
     console.error('Error cargando datos del servidor local:', err);
     state.serverOnline = false;
-    updateServerStatus(false, 'Servidor desconectado');
-    notifyHttpError(err, `No se pudo conectar con ${ApiService.baseUrl}`);
+    updateServerStatus(false, 'Sin conexión');
+    notifyHttpError(err, 'No se pudo conectar con el servicio de datos');
   }
 }
 
@@ -122,7 +122,7 @@ function updateServerStatus(online, text) {
 
   const sidebarStatus = document.getElementById('sidebarStatusText');
   if (sidebarStatus) {
-    sidebarStatus.textContent = online === true ? 'Conectado · server/db.json' : text;
+    sidebarStatus.textContent = online === true ? 'Datos sincronizados' : text;
   }
 }
 
@@ -261,29 +261,33 @@ function renderAprendices(list = state.aprendices) {
   if (!tbody) return;
 
   if (list.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No se encontraron aprendices.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-row text-center text-muted">No se encontraron aprendices registrados.</td></tr>';
     return;
   }
 
   tbody.innerHTML = list.map(ap => `
     <tr>
-      <td class="mono-cell"><strong>${escapeHtml(ap.documento)}</strong></td>
-      <td>
-        <div>${escapeHtml(ap.nombres)} ${escapeHtml(ap.apellidos)}</div>
-        <small class="text-muted">Nacimiento: ${escapeHtml(ap.fechaNacimiento || 'No registrada')}</small>
+      <td data-label="Documento" class="mono-cell"><strong>${escapeHtml(ap.documento)}</strong></td>
+      <td data-label="Aprendiz" class="cell-primary">
+        <div class="cell-stack">
+          <strong>${escapeHtml(ap.nombres)} ${escapeHtml(ap.apellidos)}</strong>
+          <small class="text-muted">Nacimiento: ${escapeHtml(ap.fechaNacimiento || 'No registrada')}</small>
+        </div>
       </td>
-      <td>
-        <div>${escapeHtml(ap.correo)}</div>
-        <small class="text-muted">${escapeHtml(ap.telefono || 'Sin teléfono')}</small>
+      <td data-label="Contacto">
+        <div class="cell-stack">
+          <span>${escapeHtml(ap.correo)}</span>
+          <small class="text-muted">${escapeHtml(ap.telefono || 'Sin teléfono')}</small>
+        </div>
       </td>
-      <td>${escapeHtml(ap.ciudad || 'No especificada')}</td>
-      <td><span class="chip ${ap.estado === 'Activo' ? 'chip-active' : 'chip-inactivo'}">${escapeHtml(ap.estado)}</span></td>
-      <td class="col-actions">
+      <td data-label="Ciudad">${escapeHtml(ap.ciudad || 'No especificada')}</td>
+      <td data-label="Estado" class="cell-status"><span class="chip ${ap.estado === 'Activo' ? 'chip-active' : 'chip-inactivo'}">${escapeHtml(ap.estado)}</span></td>
+      <td data-label="Acciones" class="col-actions">
         <div class="actions-cell">
           <button
             class="btn ${ap.estado === 'Activo' ? 'btn-warning' : 'btn-success-outline'} btn-sm"
             onclick="toggleAprendizEstado('${escapeHtml(String(ap.id))}')"
-            title="Actualizar estado mediante PATCH /aprendices/${escapeHtml(String(ap.id))}"
+            title="Cambiar estado del aprendiz"
           >
             ${ap.estado === 'Activo' ? 'Desactivar' : 'Activar'}
           </button>
@@ -316,7 +320,7 @@ function renderInstructores(list = state.instructores) {
   if (!tbody) return;
 
   if (list.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No se encontraron instructores.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-row text-center text-muted">No se encontraron instructores registrados.</td></tr>';
     return;
   }
 
@@ -324,12 +328,12 @@ function renderInstructores(list = state.instructores) {
     const activo = inst.estado !== false;
     return `
       <tr>
-        <td class="mono-cell"><strong>${escapeHtml(inst.documento)}</strong></td>
-        <td>${escapeHtml(inst.nombres)} ${escapeHtml(inst.apellidos)}</td>
-        <td>${escapeHtml(inst.correo)}</td>
-        <td><span class="chip chip-neutral">${escapeHtml(inst.especialidad)}</span></td>
-        <td><span class="chip ${activo ? 'chip-active' : 'chip-inactivo'}">${activo ? 'Activo' : 'Inactivo'}</span></td>
-        <td class="col-actions">
+        <td data-label="Documento" class="mono-cell"><strong>${escapeHtml(inst.documento)}</strong></td>
+        <td data-label="Instructor" class="cell-primary"><strong>${escapeHtml(inst.nombres)} ${escapeHtml(inst.apellidos)}</strong></td>
+        <td data-label="Correo">${escapeHtml(inst.correo)}</td>
+        <td data-label="Especialidad"><span class="chip chip-neutral">${escapeHtml(inst.especialidad)}</span></td>
+        <td data-label="Estado" class="cell-status"><span class="chip ${activo ? 'chip-active' : 'chip-inactivo'}">${activo ? 'Activo' : 'Inactivo'}</span></td>
+        <td data-label="Acciones" class="col-actions">
           <div class="actions-cell">
             <button
               class="btn ${activo ? 'btn-warning' : 'btn-success-outline'} btn-sm"
@@ -365,7 +369,7 @@ function renderCursos(list = state.cursos) {
   if (!tbody) return;
 
   if (list.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No se encontraron cursos.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-row text-center text-muted">No se encontraron cursos registrados.</td></tr>';
     return;
   }
 
@@ -374,12 +378,12 @@ function renderCursos(list = state.cursos) {
     const instNombre = instructor ? `${instructor.nombres} ${instructor.apellidos}` : 'Sin asignar';
     return `
       <tr>
-        <td><strong>${escapeHtml(c.nombre)}</strong></td>
-        <td>${escapeHtml(c.descripcion || '-')}</td>
-        <td class="mono-cell">${escapeHtml(String(c.horas))} h</td>
-        <td>${escapeHtml(instNombre)}</td>
-        <td><span class="chip ${c.estado === 'Cerrado' ? 'chip-inactivo' : 'chip-neutral'}">${escapeHtml(c.estado || 'Disponible')}</span></td>
-        <td class="col-actions">
+        <td data-label="Curso" class="cell-primary"><strong>${escapeHtml(c.nombre)}</strong></td>
+        <td data-label="Descripción">${escapeHtml(c.descripcion || '-')}</td>
+        <td data-label="Intensidad" class="mono-cell">${escapeHtml(String(c.horas))} h</td>
+        <td data-label="Instructor">${escapeHtml(instNombre)}</td>
+        <td data-label="Estado" class="cell-status"><span class="chip ${c.estado === 'Cerrado' ? 'chip-inactivo' : 'chip-neutral'}">${escapeHtml(c.estado || 'Disponible')}</span></td>
+        <td data-label="Acciones" class="col-actions">
           <div class="actions-cell">
             <button class="btn btn-secondary btn-sm" onclick="editCurso('${escapeHtml(String(c.id))}')">Editar</button>
             <button class="btn btn-danger btn-sm" onclick="deleteRecord('cursos', '${escapeHtml(String(c.id))}')">Eliminar</button>
@@ -407,7 +411,7 @@ function renderMatriculas() {
   if (!tbody) return;
 
   if (state.matriculas.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No hay matrículas registradas.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-row text-center text-muted">No hay matrículas registradas.</td></tr>';
     return;
   }
 
@@ -426,22 +430,22 @@ function renderMatriculas() {
     if (calif) {
       const baja = Number(calif.nota) < 3.0;
       califHtml = `
-        <div class="grade-cell-trigger" onclick="openModalCalificacion('${escapeHtml(String(mat.id))}')">
+        <div class="grade-cell-trigger cell-stack" onclick="openModalCalificacion('${escapeHtml(String(mat.id))}')">
           <strong style="color: ${baja ? '#dc2626' : '#2b7e00'}">${escapeHtml(String(calif.nota))}</strong>
-          <small class="text-muted" style="display:block;">${escapeHtml(calif.observacion || '')}</small>
+          <small class="text-muted">${escapeHtml(calif.observacion || '')}</small>
         </div>
       `;
     }
 
     return `
       <tr>
-        <td class="mono-cell">#${escapeHtml(String(mat.id))}</td>
-        <td><strong>${escapeHtml(apNombre)}</strong></td>
-        <td>${escapeHtml(cursoNombre)}</td>
-        <td class="mono-cell">${escapeHtml(mat.fechaMatricula || '-')}</td>
-        <td><span class="chip ${chipClass}">${escapeHtml(mat.estado)}</span></td>
-        <td>${califHtml}</td>
-        <td class="col-actions">
+        <td data-label="Matrícula" class="mono-cell">#${escapeHtml(String(mat.id))}</td>
+        <td data-label="Aprendiz" class="cell-primary"><strong>${escapeHtml(apNombre)}</strong></td>
+        <td data-label="Curso">${escapeHtml(cursoNombre)}</td>
+        <td data-label="Fecha" class="mono-cell">${escapeHtml(mat.fechaMatricula || '-')}</td>
+        <td data-label="Estado" class="cell-status"><span class="chip ${chipClass}">${escapeHtml(mat.estado)}</span></td>
+        <td data-label="Calificación">${califHtml}</td>
+        <td data-label="Acciones" class="col-actions">
           <div class="actions-cell">
             <button class="btn btn-secondary btn-sm" onclick="editMatricula('${escapeHtml(String(mat.id))}')">Editar</button>
             <button class="btn btn-danger btn-sm" onclick="deleteRecord('matriculas', '${escapeHtml(String(mat.id))}')">Eliminar</button>
@@ -457,7 +461,7 @@ function renderCalificaciones() {
   if (!tbody) return;
 
   if (state.calificaciones.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No hay calificaciones registradas.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-row text-center text-muted">No hay calificaciones registradas.</td></tr>';
     return;
   }
 
@@ -475,16 +479,18 @@ function renderCalificaciones() {
     const notaBaja = Number(cal.nota) < 3.0;
     return `
       <tr>
-        <td class="mono-cell">#${escapeHtml(String(cal.id))}</td>
-        <td><strong>${escapeHtml(apNombre)}</strong></td>
-        <td>${escapeHtml(curNombre)}</td>
-        <td>
-          <strong style="color: ${notaBaja ? '#dc2626' : '#2b7e00'}">${escapeHtml(String(cal.nota))}</strong>
-          <span class="chip ${notaBaja ? 'chip-inactivo' : 'chip-active'}" style="margin-left:6px;">${notaBaja ? 'Bajo 3.0' : 'Aprobada'}</span>
+        <td data-label="Registro" class="mono-cell">#${escapeHtml(String(cal.id))}</td>
+        <td data-label="Aprendiz" class="cell-primary"><strong>${escapeHtml(apNombre)}</strong></td>
+        <td data-label="Curso">${escapeHtml(curNombre)}</td>
+        <td data-label="Nota">
+          <span class="grade-inline">
+            <strong style="color: ${notaBaja ? '#dc2626' : '#2b7e00'}">${escapeHtml(String(cal.nota))}</strong>
+            <span class="chip ${notaBaja ? 'chip-inactivo' : 'chip-active'}">${notaBaja ? 'Bajo 3.0' : 'Aprobada'}</span>
+          </span>
         </td>
-        <td>${escapeHtml(cal.observacion || '-')}</td>
-        <td class="mono-cell">${escapeHtml(cal.fecha || '-')}</td>
-        <td class="col-actions">
+        <td data-label="Observación">${escapeHtml(cal.observacion || '-')}</td>
+        <td data-label="Fecha" class="mono-cell">${escapeHtml(cal.fecha || '-')}</td>
+        <td data-label="Acciones" class="col-actions">
           <div class="actions-cell">
             <button class="btn btn-secondary btn-sm" onclick="openModalCalificacion('${escapeHtml(String(cal.matriculaId))}')">Editar</button>
             <button class="btn btn-danger btn-sm" onclick="deleteRecord('calificaciones', '${escapeHtml(String(cal.id))}')">Eliminar</button>

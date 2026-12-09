@@ -7,7 +7,7 @@ const ValidationService = require('../front-end/services/validators.js');
 const { rollbackCreatedRecords } = require('../front-end/services/json-center.js');
 
 const seedDb = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '..', 'server', 'db.json'), 'utf8')
+  fs.readFileSync(path.join(__dirname, 'fixtures', 'seed-db.json'), 'utf8')
 );
 
 test('todos los registros iniciales de server/db.json cumplen el esquema y reglas de negocio', () => {
