@@ -14,6 +14,18 @@ Sin cambios pendientes por publicar.
 
 ---
 
+## [1.1.0] - 2026-12-09
+
+Versión publicada en `main` (release [`v1.1.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.1.0)).
+
+### Agregado y Mejorado (`feat` / `style` / `test`)
+- `feat(validacion):` obligatoriedad total en todas las casillas de los 6 módulos (`programas`, `aprendices`, `instructores`, `cursos`, `matriculas`, `calificaciones`) impidiendo guardar campos vacíos (`telefono`, `ciudad`, `fechaNacimiento`, `descripcion`, `instructorId`, `observacion`), con validación instantánea en `input`, `change`, `blur` y `paste` (`11713de`, `PR #9`).
+- `style(responsive):` diseño responsivo multidispositivo en [`front-end/styles.css`](front-end/styles.css) para móviles pequeños (`<=480px`), móviles/tablets compactas (`<=860px`), tablets (`<=1120px`), escritorio, televisores Full HD (`>=1800px`) y televisores 4K (`>=2560px`), con tipografía ampliada en móvil (`16.5px`–`17px` base), botones alineados en grilla con área táctil `>=46px` y prevención de desbordamiento horizontal (`b9277db`, `PR #10`).
+- `test(validacion):` pruebas exhaustivas en [`tests/validators.test.js`](tests/validators.test.js) comprobando el rechazo de cada casilla vacía y cada formato específico en los 6 módulos (`9/9` pruebas aprobadas) (`fc12e11`, `PR #11`).
+- `chore(release):` sincronización de versión `1.1.0` en [`package.json`](package.json) y [`server/package.json`](server/package.json) y validación obligatoria en entorno aislado en `qa`.
+
+---
+
 ## [1.0.0] - 2026-12-09
 
 Primera versión oficial publicada en `main` (release [`v1.0.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.0.0)).
@@ -44,3 +56,10 @@ Esta tabla registra cada promoción o intercambio de cambios entre las ramas ofi
 | 2026-12-09 | `docs/release-1.0.0` | `develop` | `PR #6` | `chore(release):` consolidación de `CHANGELOG.md` para versión `1.0.0` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `develop` | `qa` | `PR #7` | `release(qa):` sincronización de notas de release `1.0.0` hacia `qa` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `qa` | `main` | `PR #8` / `v1.0.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.0.0`** | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `feat/validaciones-obligatorias-completas` | `develop` | `PR #9` | `feat(validacion):` obligatoriedad en todas las casillas de los 6 módulos y validación al `blur` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `feat/responsive-multidispositivo` | `develop` | `PR #10` | `style(responsive):` adaptación responsiva para móviles, tablets, escritorio y televisores 4K con tipografía y botones optimizados | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `test/validaciones-campos-obligatorios` | `develop` | `PR #11` | `test(validacion):` verificación exhaustiva de casillas obligatorias y formatos (`9/9` pruebas) | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #12` | `release(qa):` promoción de validaciones obligatorias y responsive multidispositivo + validación aislada (`git worktree`, `npm ci`, `9/9` tests) | `copito111` | Ninguno | Verificado (Entorno aislado OK) |
+| 2026-12-09 | `docs/release-1.1.0` | `develop` | `PR #13` | `chore(release):` consolidación de `CHANGELOG.md`, `README.md` y versión `1.1.0` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #14` | `release(qa):` sincronización de notas de release `1.1.0` hacia `qa` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `qa` | `main` | `PR #15` / `v1.1.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.1.0`** | `copito111` | Ninguno | Verificado |
