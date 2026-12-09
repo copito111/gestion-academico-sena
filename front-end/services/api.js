@@ -1,17 +1,23 @@
 // Capa de Servicio (API / Comunicación HTTP RESTful mediante Fetch API con async/await)
 // Conecta la Capa de Cliente (front-end) con la Capa de Backend local (json-server en :3000)
 
-const API_BASE = (() => {
-  if (typeof window !== 'undefined') {
-    if (window.API_BASE_URL) {
-      return String(window.API_BASE_URL).replace(/\/+$/, '');
+function resolveApiBase(win = typeof window !== 'undefined' ? window : null) {
+  if (win) {
+    if (win.API_BASE_URL) {
+      return String(win.API_BASE_URL).replace(/\/+$/, '');
     }
-    if (window.location && window.location.port === '3000') {
-      return window.location.origin;
+    const loc = win.location;
+    if (loc && (loc.protocol === 'http:' || loc.protocol === 'https:')) {
+      const isLocalHost = loc.hostname === 'localhost' || loc.hostname === '127.0.0.1';
+      if (!isLocalHost || loc.port === '3000') {
+        return loc.origin;
+      }
     }
   }
   return 'http://localhost:3000';
-})();
+}
+
+const API_BASE = resolveApiBase();
 
 const HTTP_STATUS_TEXT = {
   200: 'OK',
@@ -211,5 +217,5 @@ if (typeof window !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { ApiService, ApiError, createApiClient, formatHttpLabel };
+  module.exports = { ApiService, ApiError, createApiClient, formatHttpLabel, resolveApiBase };
 }

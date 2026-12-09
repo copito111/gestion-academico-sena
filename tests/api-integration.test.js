@@ -5,7 +5,30 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 
-const { createApiClient, ApiError } = require('../front-end/services/api.js');
+const { createApiClient, ApiError, resolveApiBase } = require('../front-end/services/api.js');
+
+test('resolveApiBase detecta correctamente túnel HTTPS, IP LAN, puerto 3000 y live server local', () => {
+  assert.equal(
+    resolveApiBase({ location: { protocol: 'https:', hostname: 'sena-demo.lhr.life', port: '', origin: 'https://sena-demo.lhr.life' } }),
+    'https://sena-demo.lhr.life'
+  );
+  assert.equal(
+    resolveApiBase({ location: { protocol: 'http:', hostname: '192.168.1.25', port: '3000', origin: 'http://192.168.1.25:3000' } }),
+    'http://192.168.1.25:3000'
+  );
+  assert.equal(
+    resolveApiBase({ location: { protocol: 'http:', hostname: 'localhost', port: '3000', origin: 'http://localhost:3000' } }),
+    'http://localhost:3000'
+  );
+  assert.equal(
+    resolveApiBase({ location: { protocol: 'http:', hostname: 'localhost', port: '5500', origin: 'http://localhost:5500' } }),
+    'http://localhost:3000'
+  );
+  assert.equal(
+    resolveApiBase({ API_BASE_URL: 'https://custom.example.com/', location: { protocol: 'https:', hostname: 'other', port: '', origin: 'https://other' } }),
+    'https://custom.example.com'
+  );
+});
 
 const TEST_PORT = 3199;
 const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
