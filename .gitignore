@@ -17,3 +17,5 @@ Thumbs.db
 coverage/
 .vscode/
 .idea/
+.gemini/
+.impeccable/
