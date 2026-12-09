@@ -16,9 +16,9 @@ const state = {
 // ==================== INICIALIZACIÓN ====================
 document.addEventListener('DOMContentLoaded', () => {
   setupNavigation();
+  setupScrollNavBehavior();
   setupInstantFieldValidation();
   startClock();
-  updateEndpointLabels();
   fetchAllData({ showHttpToast: true });
   initDefaultEditorTemplate();
 
@@ -34,11 +34,45 @@ document.addEventListener('DOMContentLoaded', () => {
   if (califFecha) califFecha.value = today;
 });
 
-function updateEndpointLabels() {
-  const subtitle = document.getElementById('brandSubtitle');
-  if (subtitle) {
-    subtitle.textContent = 'Plataforma integral de formación y seguimiento académico';
+// ==================== AUTO-OCULTAMIENTO DEL NAV AL BAJAR SCROLL ====================
+function setupScrollNavBehavior() {
+  const topbar = document.getElementById('mainTopbar') || document.querySelector('.topbar');
+  if (!topbar) return;
+
+  let lastScrollY = window.scrollY || 0;
+  let ticking = false;
+
+  function onScroll() {
+    const currentY = Math.max(0, window.scrollY || 0);
+    const delta = currentY - lastScrollY;
+    const sidebar = document.querySelector('.sidebar');
+    const sidebarOpen = sidebar?.classList.contains('open');
+
+    if (currentY <= 24) {
+      topbar.classList.remove('topbar--hidden');
+    } else if (delta > 8 && currentY > 56) {
+      topbar.classList.add('topbar--hidden');
+      if (sidebarOpen) {
+        closeMobileSidebar();
+      }
+    } else if (delta < -6) {
+      topbar.classList.remove('topbar--hidden');
+    }
+
+    lastScrollY = currentY;
+    ticking = false;
   }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(onScroll);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
 }
 
 // ==================== NAVEGACIÓN ====================
@@ -56,6 +90,7 @@ function setupNavigation() {
 
   if (btnToggle) {
     btnToggle.addEventListener('click', () => {
+      document.getElementById('mainTopbar')?.classList.remove('topbar--hidden');
       document.querySelector('.sidebar')?.classList.toggle('open');
       overlay?.classList.toggle('open');
     });
@@ -76,6 +111,8 @@ function switchTab(tabName) {
   document.querySelectorAll('.tab-pane').forEach(pane => {
     pane.classList.toggle('active', pane.id === `tab-${tabName}`);
   });
+  document.getElementById('mainTopbar')?.classList.remove('topbar--hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ==================== SINCRONIZACIÓN CON SERVIDOR LOCAL ====================
@@ -90,7 +127,7 @@ async function syncStateFromServer() {
   state.matriculas = [...collections.matriculas];
   state.calificaciones = [...collections.calificaciones];
   state.serverOnline = true;
-  updateServerStatus(true, 'Sistema en línea');
+  updateServerStatus(true, 'En línea');
 
   return { state, result };
 }
