@@ -14,6 +14,16 @@ Sin cambios pendientes por publicar.
 
 ---
 
+## [1.5.0] - 2026-12-09
+
+Versión publicada en `main` (release [`v1.5.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.5.0)).
+
+### Documentado y Pulido (`feat` / `docs` / `style`)
+- `feat(design):` incorporación de [`PRODUCT.md`](PRODUCT.md) (esquema Impeccable v1) y [`DESIGN.md`](DESIGN.md) (tokens YAML normativos y sistema de diseño completo del portal SENA) (`60d13c2`, `PR #34`).
+- `style(ui):` pulido visual guiado por capturas reales `impeccable shot` (`1440x900` y `390x844`): eliminación de toasts no solicitados al cargar, cabecera móvil compacta sin truncamiento (`Gestión SENA`), retiro de la marca duplicada en el sidebar de escritorio, chips alineados horizontalmente en móvil y sustitución de colores inline por clases con tokens (`.grade-pass` / `.grade-low`).
+
+---
+
 ## [1.4.0] - 2026-12-09
 
 Versión publicada en `main` (release [`v1.4.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.4.0)).
@@ -116,3 +126,8 @@ Esta tabla registra cada promoción o intercambio de cambios entre las ramas ofi
 | 2026-12-09 | `docs/release-1.4.0` | `develop` | `PR #31` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.4.0` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `develop` | `qa` | `PR #32` | `release(qa):` sincronización de versión `1.4.0` hacia `qa` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `qa` | `main` | `PR #33` / `v1.4.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.4.0`** | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `feat/impeccable-docs-visual-polish` | `develop` | `PR #34` | `feat(design):` `PRODUCT.md`, `DESIGN.md` y pulido visual tras auditoría de capturas `impeccable shot` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #35` | `release(qa):` promoción de documentación Impeccable y pulido visual + validación aislada (`git worktree`, `npm ci`, `10/10` tests) | `copito111` | Ninguno | Verificado (Entorno aislado OK) |
+| 2026-12-09 | `docs/release-1.5.0` | `develop` | `PR #36` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.5.0` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #37` | `release(qa):` sincronización de versión `1.5.0` hacia `qa` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `qa` | `main` | `PR #38` / `v1.5.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.5.0`** | `copito111` | Ninguno | Verificado |
