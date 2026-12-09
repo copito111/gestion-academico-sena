@@ -14,6 +14,18 @@ Sin cambios pendientes por publicar.
 
 ---
 
+## [1.6.0] - 2026-12-09
+
+Versión publicada en `main` (release [`v1.6.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.6.0)).
+
+### Adaptado a Normativa SENA Colombia (`feat` / `docs` / `test`)
+- `feat(validacion):` incorporación de [`evaluateSenaAgeEligibility`](front-end/services/validators.js) con las franjas etarias oficiales del **SENA de Colombia**: bloqueo `< 10` años, admisión excepcional `10–13` años para **capacidades y talentos excepcionales** (MEN Ley 115 de 1994 y Decreto 1290 de 2009 Art. 7, valoración de razonamiento y CI ≥ 120 con acudiente), `14–15` años (virtual, complementaria y *Articulación con la Media*), `16–17` años (titulada presencial/virtual menor con acudiente) y `18–100` años **sin límite legal de edad máxima** para ingresar o graduarse (`98d0e64`, `PR #39`).
+- `feat(ui):` aviso normativo en vivo debajo de fecha de nacimiento en **Aprendices** (`#aprendizAgeHint`), etiquetas contextualizadas para documentos colombianos (`TI / CC / CE / PPT`), ciudades de Colombia y equivalencia de juicio evaluativo oficial SENA **`A · Aprobado`** / **`D · No Aprobado`** en **Calificaciones**.
+- `docs(repo):` actualización de [`README.md`](README.md) y [`PRODUCT.md`](PRODUCT.md) dirigidos a la audiencia del SENA de Colombia con la justificación técnica y legal de cada umbral etario y de la inclusión de talentos excepcionales.
+- `test(validacion):` ampliación de [`tests/validators.test.js`](tests/validators.test.js) cubriendo las 6 franjas de edad del SENA Colombia (`11/11` pruebas aprobadas en entorno aislado).
+
+---
+
 ## [1.5.0] - 2026-12-09
 
 Versión publicada en `main` (release [`v1.5.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.5.0)).
@@ -131,3 +143,8 @@ Esta tabla registra cada promoción o intercambio de cambios entre las ramas ofi
 | 2026-12-09 | `docs/release-1.5.0` | `develop` | `PR #36` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.5.0` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `develop` | `qa` | `PR #37` | `release(qa):` sincronización de versión `1.5.0` hacia `qa` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `qa` | `main` | `PR #38` / `v1.5.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.5.0`** | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `feat/validaciones-sena-colombia-edad-talentos` | `develop` | `PR #39` | `feat(validacion):` franjas de edad SENA Colombia (`10–13` talento excepcional MEN, `14–15` Media/Virtual, `16–17` Titulada, `18–100` sin tope legal), juicio `A`/`D` y justificación en `README.md` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #40` | `release(qa):` promoción de normativa SENA Colombia + validación en entorno aislado (`git worktree`, `npm ci`, `11/11` tests) | `copito111` | Ninguno | Verificado (Entorno aislado OK) |
+| 2026-12-09 | `docs/release-1.6.0` | `develop` | `PR #41` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.6.0` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #42` | `release(qa):` sincronización de versión `1.6.0` hacia `qa` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `qa` | `main` | `PR #43` / `v1.6.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.6.0`** | `copito111` | Ninguno | Verificado |
