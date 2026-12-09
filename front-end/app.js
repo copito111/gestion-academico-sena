@@ -535,9 +535,9 @@ function renderCalificaciones() {
         <td data-label="Aprendiz" class="cell-primary"><strong>${escapeHtml(apNombre)}</strong></td>
         <td data-label="Curso">${escapeHtml(curNombre)}</td>
         <td data-label="Nota">
-          <span class="grade-inline">
+          <span class="grade-inline" title="Juicio evaluativo SENA Colombia (A: Aprobado / D: No Aprobado)">
             <strong class="${notaBaja ? 'grade-low' : 'grade-pass'}">${escapeHtml(String(cal.nota))}</strong>
-            <span class="chip ${notaBaja ? 'chip-inactivo' : 'chip-active'}">${notaBaja ? 'Bajo 3.0' : 'Aprobada'}</span>
+            <span class="chip ${notaBaja ? 'chip-inactivo' : 'chip-active'}">${notaBaja ? 'D · No Aprobado' : 'A · Aprobado'}</span>
           </span>
         </td>
         <td data-label="Observación">${escapeHtml(cal.observacion || '-')}</td>
@@ -742,10 +742,28 @@ function setFieldError(inputId, message) {
   }
 }
 
+function updateAprendizAgeHint(rawValue) {
+  const hintEl = document.getElementById('aprendizAgeHint');
+  if (!hintEl) return;
+
+  const eligibility = ValidationService.evaluateSenaAgeEligibility(rawValue);
+  if (!eligibility || !eligibility.allowed) {
+    hintEl.textContent = '';
+    hintEl.className = 'field-hint-msg';
+    return;
+  }
+
+  hintEl.textContent = eligibility.message;
+  hintEl.className = `field-hint-msg visible hint-${eligibility.tone}`;
+}
+
 function clearFormValidationErrors(formId) {
   const cfg = FORM_CONFIGS[formId];
   if (!cfg) return;
   Object.values(cfg.fieldToInput).forEach(inputId => setFieldError(inputId, null));
+  if (formId === 'formAprendiz') {
+    updateAprendizAgeHint('');
+  }
 }
 
 function validateFormFieldElement(formId, inputId, targetState = state, propagateLinks = true) {
@@ -762,6 +780,9 @@ function validateFormFieldElement(formId, inputId, targetState = state, propagat
     targetState
   });
   setFieldError(inputId, error);
+  if (inputId === 'aprendizFechaNac') {
+    updateAprendizAgeHint(error ? '' : data.fechaNacimiento);
+  }
 
   if (propagateLinks && cfg.linkedInputs?.[inputId]) {
     cfg.linkedInputs[inputId].forEach(linkedInputId => {
@@ -910,6 +931,7 @@ function editAprendiz(id) {
   document.getElementById('aprendizFechaNac').value = item.fechaNacimiento || '';
   document.getElementById('aprendizEstado').value = item.estado || 'Activo';
   openModal('modalAprendiz');
+  updateAprendizAgeHint(item.fechaNacimiento || '');
 }
 
 function editInstructor(id) {
