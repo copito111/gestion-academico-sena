@@ -32,6 +32,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const califFecha = document.getElementById('califFecha');
   if (matFecha) matFecha.value = today;
   if (califFecha) califFecha.value = today;
+
+  // Garantiza datos frescos al regresar desde caché bfcache (móviles iOS/Android) o al volver a la pestaña
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      fetchAllData({ showHttpToast: false });
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      fetchAllData({ showHttpToast: false });
+    }
+  });
 });
 
 // ==================== AUTO-OCULTAMIENTO DEL NAV AL BAJAR SCROLL ====================
@@ -800,6 +813,15 @@ async function saveCollectionForm(e, { formId, modalId, collection, label }) {
   const cfg = FORM_CONFIGS[formId];
   const id = cfg.getId();
   const data = cfg.getData();
+  const formEl = document.getElementById(formId);
+  const submitBtn = formEl?.querySelector('button[type="submit"]');
+  const originalLabel = submitBtn?.textContent;
+
+  if (submitBtn?.disabled) return;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Guardando...';
+  }
 
   try {
     const { state: freshState } = await syncStateFromServer();
@@ -813,11 +835,16 @@ async function saveCollectionForm(e, { formId, modalId, collection, label }) {
       ? await ApiService.updateRecord(collection, id, data)
       : await ApiService.createRecord(collection, data);
 
-    notifyHttpSuccess(res, `${label} ${id ? 'actualizado' : 'registrado'} en server/db.json`);
+    notifyHttpSuccess(res, `${label} ${id ? 'actualizado' : 'registrado'} correctamente`);
     closeModal(modalId);
     await fetchAllData();
   } catch (err) {
     notifyHttpError(err, `Error al guardar ${label.toLowerCase()}`);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
   }
 }
 
