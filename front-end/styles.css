@@ -129,6 +129,10 @@ code {
   text-overflow: ellipsis;
 }
 
+.brand-title-short {
+  display: none;
+}
+
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -220,7 +224,7 @@ code {
 }
 
 .sidebar-brand {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.65rem;
   padding: 0.25rem 0.45rem 0.9rem;
@@ -556,11 +560,13 @@ textarea:focus-visible {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1rem 1.1rem;
+  min-height: 5.9rem;
   cursor: pointer;
   text-align: left;
   font-family: inherit;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.2rem;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -635,6 +641,11 @@ textarea:focus-visible {
   gap: 0.85rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid #edf2ef;
+}
+
+.list-item > div:first-child {
+  min-width: 0;
+  flex: 1;
 }
 
 .list-item:last-child {
@@ -829,6 +840,14 @@ textarea:focus-visible {
   align-items: center;
   gap: 0.45rem;
   flex-wrap: wrap;
+}
+
+.grade-pass {
+  color: var(--sena-green);
+}
+
+.grade-low {
+  color: var(--danger);
 }
 
 /* ==================== TARJETAS DE PROGRAMAS ==================== */
@@ -1335,6 +1354,10 @@ textarea:focus-visible {
     overflow-y: auto;
   }
 
+  .sidebar-brand {
+    display: flex;
+  }
+
   .sidebar.open {
     transform: translateX(0);
   }
@@ -1363,9 +1386,9 @@ textarea:focus-visible {
   }
 
   .list-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.65rem;
   }
 
   .section-header {
@@ -1597,6 +1620,22 @@ textarea:focus-visible {
 @media (max-width: 480px) {
   html {
     font-size: 17px;
+  }
+
+  .brand-title-full {
+    display: none;
+  }
+
+  .brand-title-short {
+    display: inline;
+  }
+
+  .status-badge {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .status-badge .status-text {
+    display: none;
   }
 
   .section-title {
