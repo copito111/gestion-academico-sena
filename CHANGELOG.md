@@ -14,6 +14,18 @@ Sin cambios pendientes por publicar.
 
 ---
 
+## [1.2.0] - 2026-12-09
+
+Versión publicada en `main` (release [`v1.2.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.2.0)).
+
+### Agregado y Mejorado (`feat` / `fix` / `test`)
+- `feat(responsive):` transformación de cada fila de tabla (`aprendices`, `instructores`, `cursos`, `matriculas`, `calificaciones`) en una tarjeta vertical individual en móvil (`<=860px`) con etiquetas `data-label` y grilla de botones táctiles, eliminando el desplazamiento horizontal en toda la app y en el Centro JSON (`2e95fc4`, `PR #19`).
+- `feat(ui):` lenguaje y jerarquía orientados al usuario final en encabezados, subtítulos, indicadores de estado (`Sistema en línea`, `Datos sincronizados`) y arquitectura en 4 capas (`2e95fc4`).
+- `fix(api):` resolución automática de `window.location.origin` en [`front-end/services/api.js`](front-end/services/api.js) (`resolveApiBase`) para funcionar de forma nativa sobre túneles HTTPS y redes LAN desde dispositivos móviles (`b6c9f58`, `PR #16`–`PR #18`).
+- `test(fixtures):` aislamiento de los datos semilla de pruebas en [`tests/fixtures/seed-db.json`](tests/fixtures/seed-db.json) para garantizar pruebas deterministas (`10/10`) sin depender del estado vivo de `server/db.json` (`9108ffc`, `PR #19`).
+
+---
+
 ## [1.1.0] - 2026-12-09
 
 Versión publicada en `main` (release [`v1.1.0`](https://github.com/copito111/gestion-academico-sena/releases/tag/v1.1.0)).
@@ -63,3 +75,11 @@ Esta tabla registra cada promoción o intercambio de cambios entre las ramas ofi
 | 2026-12-09 | `docs/release-1.1.0` | `develop` | `PR #13` | `chore(release):` consolidación de `CHANGELOG.md`, `README.md` y versión `1.1.0` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `develop` | `qa` | `PR #14` | `release(qa):` sincronización de notas de release `1.1.0` hacia `qa` | `copito111` | Ninguno | Verificado |
 | 2026-12-09 | `qa` | `main` | `PR #15` / `v1.1.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.1.0`** | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `fix/api-origin-tunel` | `develop` | `PR #16` | `fix(api):` soporte automático de `window.location.origin` en túneles HTTPS y LAN (`10/10` pruebas) | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #17` | `release(qa):` promoción de soporte de túnel HTTPS hacia `qa` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `qa` | `main` | `PR #18` | `release(main):` publicación en `main` del origen automático para túneles HTTPS móviles | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `feat/mobile-cards-ux-profesional` | `develop` | `PR #19` | `feat(responsive):` tarjetas verticales en móvil sin scroll horizontal, UX profesional y fixture determinista | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #20` | `release(qa):` promoción de tarjetas móviles y validación en entorno aislado (`git worktree`, `npm ci`, `10/10` tests) | `copito111` | Ninguno | Verificado (Entorno aislado OK) |
+| 2026-12-09 | `docs/release-1.2.0` | `develop` | `PR #21` | `chore(release):` consolidación de `CHANGELOG.md` y versión `1.2.0` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `develop` | `qa` | `PR #22` | `release(qa):` sincronización de versión `1.2.0` hacia `qa` | `copito111` | Ninguno | Verificado |
+| 2026-12-09 | `qa` | `main` | `PR #23` / `v1.2.0` | `release(main):` publicación oficial de **Gestión Académica SENA `v1.2.0`** | `copito111` | Ninguno | Verificado |
